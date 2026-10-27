@@ -34,6 +34,10 @@ export const resolveGap = (id, suggested_answer, create_doc = true) =>
 /** 忽略知识缺口 */
 export const ignoreGap = (id) => api.post(`/api/knowledge/gaps/${id}/ignore`)
 
+/** 批量忽略知识缺口（不传 ids = 全部待处理） */
+export const batchIgnoreGaps = (ids = []) =>
+  api.post('/api/knowledge/gaps/batch-ignore', { gap_ids: ids })
+
 /** 上传 txt/md 文档 */
 export const uploadDoc = (file, category = '通用') => {
   const form = new FormData()

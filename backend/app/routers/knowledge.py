@@ -14,7 +14,7 @@ from app.schemas.knowledge import (
   KnowledgeSearchResponse,
   KnowledgeSearchResult,
 )
-from app.schemas.knowledge_gap import KnowledgeGapOut, KnowledgeGapResolve, KnowledgeGapResolveOut
+from app.schemas.knowledge_gap import KnowledgeGapBatchIgnore, KnowledgeGapOut, KnowledgeGapResolve, KnowledgeGapResolveOut
 from app.services.knowledge_gap import resolution_outcome
 from app.services.rag import index_document, rebuild_company_index, remove_document_index, search_knowledge
 
@@ -176,6 +176,24 @@ def resolve_gap(
   db.commit()
   db.refresh(gap)
   return KnowledgeGapResolveOut.model_validate(gap)
+
+
+@router.post("/gaps/batch-ignore", summary="批量忽略知识缺口")
+def batch_ignore_gaps(
+  body: KnowledgeGapBatchIgnore,
+  current_user: User = Depends(get_current_user),
+  db: Session = Depends(get_db),
+):
+  """批量忽略待处理知识缺口：传 gap_ids 忽略指定项，不传则忽略当前公司全部待处理缺口。"""
+  query = db.query(KnowledgeGap).filter(
+    KnowledgeGap.company_id == current_user.company_id,
+    KnowledgeGap.status == "pending",
+  )
+  if body.gap_ids:
+    query = query.filter(KnowledgeGap.id.in_(body.gap_ids))
+  count = query.update({KnowledgeGap.status: "ignored"}, synchronize_session=False)
+  db.commit()
+  return {"message": f"已忽略 {count} 条缺口", "ignored": count}
 
 
 @router.post("/gaps/{gap_id}/ignore", summary="忽略知识缺口")

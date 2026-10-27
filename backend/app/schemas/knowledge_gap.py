@@ -30,5 +30,10 @@ class KnowledgeGapResolve(BaseModel):
   create_doc: bool = Field(default=True, description="是否写入知识库文档")
 
 
+class KnowledgeGapBatchIgnore(BaseModel):
+  """批量忽略知识缺口；gap_ids 为空时忽略全部待处理缺口"""
+  gap_ids: list[int] = Field(default_factory=list, description="要忽略的缺口 ID 列表，空=全部待处理")
+
+
 class KnowledgeGapResolveOut(KnowledgeGapOut):
   """解决知识缺口后的响应"""

@@ -8,6 +8,7 @@ import {
 } from '../api/conversations'
 import { listQuickReplies, useQuickReply } from '../api/quickReplies'
 import { createTicket } from '../api/tickets'
+import { parseServerTime, fmtClock } from '../utils/time'
 import { createDoc, listGaps, resolveGap } from '../api/knowledge'
 
 function confidenceLevel(score) {
@@ -23,8 +24,8 @@ function parseMeta(metaStr) {
 
 function formatMoment(iso) {
   if (!iso) return '—'
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return '—'
+  const d = parseServerTime(iso)
+  if (!d || Number.isNaN(d.getTime())) return '—'
   return d.toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
 }
 
@@ -152,7 +153,9 @@ const STATUS_FILTERS = [
 
 function formatRelativeTime(iso) {
   if (!iso) return ''
-  const diff = Date.now() - new Date(iso).getTime()
+  const d = parseServerTime(iso)
+  if (!d || Number.isNaN(d.getTime())) return ''
+  const diff = Date.now() - d.getTime()
   const mins = Math.floor(diff / 60000)
   if (mins < 1) return '刚刚'
   if (mins < 60) return `${mins} 分钟前`
@@ -160,7 +163,7 @@ function formatRelativeTime(iso) {
   if (hours < 24) return `${hours} 小时前`
   const days = Math.floor(hours / 24)
   if (days < 7) return `${days} 天前`
-  return new Date(iso).toLocaleDateString('zh-CN')
+  return d.toLocaleDateString('zh-CN')
 }
 
 export default function Conversations() {
@@ -720,7 +723,7 @@ export default function Conversations() {
                             ))}
                           </div>
                         )}
-                        <p className="text-xs opacity-40 mt-1">{new Date(msg.created_at).toLocaleTimeString('zh-CN')}</p>
+                        <p className="text-xs opacity-40 mt-1">{fmtClock(msg.created_at)}</p>
                       </div>
                     </div>
                   )

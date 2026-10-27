@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { getPublicConfig, getPublicConversation, getPublicOrders, publicChat, resolvePublicConversation, transferToHuman, confirmPublicAction } from '../api/public'
+import { parseServerTime } from '../utils/time'
 
 const STORAGE_KEY = 'xiaoyun_buyer_session'
 const BOTTOM_THRESHOLD = 80
@@ -119,15 +120,15 @@ function OrderItem({ order, disabled, onPick }) {
 
 function fmtClock(iso) {
   if (!iso) return ''
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return ''
+  const d = parseServerTime(iso)
+  if (!d || Number.isNaN(d.getTime())) return ''
   return d.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
 }
 
 function dayLabel(iso) {
   if (!iso) return ''
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return ''
+  const d = parseServerTime(iso)
+  if (!d || Number.isNaN(d.getTime())) return ''
   const today = new Date()
   const sameDay = d.toDateString() === today.toDateString()
   if (sameDay) return '今天'

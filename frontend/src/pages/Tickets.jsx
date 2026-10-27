@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { listTickets, createTicket, updateTicket, deleteTicket } from '../api/tickets'
+import { fmtDateTime } from '../utils/time'
 
 const STATUS_MAP = {
   open: { label: '待处理', color: 'bg-orange-100 text-orange-600' },
@@ -152,7 +153,7 @@ export default function Tickets() {
                       </span>
                     </td>
                     <td className="px-5 py-3 text-gray-500 text-xs">{t.assignee_name || '—'}</td>
-                    <td className="px-5 py-3 text-gray-400 text-xs">{new Date(t.updated_at).toLocaleString('zh-CN')}</td>
+                    <td className="px-5 py-3 text-gray-400 text-xs">{fmtDateTime(t.updated_at)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -198,7 +199,7 @@ export default function Tickets() {
               )}
               <div className="flex justify-between">
                 <span className="text-gray-400">创建时间</span>
-                <span className="text-gray-500 text-xs">{new Date(detail.created_at).toLocaleString('zh-CN')}</span>
+                <span className="text-gray-500 text-xs">{fmtDateTime(detail.created_at)}</span>
               </div>
             </div>
 

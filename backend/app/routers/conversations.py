@@ -107,14 +107,29 @@ def list_conversations(
   )
   if status_filter:
     query = query.filter(Conversation.status == status_filter)
-  convs = query.order_by(
-    case(
-      (Conversation.status == "waiting_human", 0),
-      (Conversation.status == "active", 1),
-      else_=2,
-    ),
-    Conversation.created_at.desc(),
-  ).all()
+
+  # 按最后一条消息时间排序（无消息回退会话创建时间），
+  # 同状态内新消息的会话始终排在最前，而不是按会话创建时间固化。
+  last_msg_sq = (
+    db.query(
+      Message.conversation_id.label("cid"),
+      func.max(Message.created_at).label("last_at"),
+    )
+    .group_by(Message.conversation_id)
+    .subquery()
+  )
+  convs = (
+    query.outerjoin(last_msg_sq, last_msg_sq.c.cid == Conversation.id)
+    .order_by(
+      case(
+        (Conversation.status == "waiting_human", 0),
+        (Conversation.status == "active", 1),
+        else_=2,
+      ),
+      func.coalesce(last_msg_sq.c.last_at, Conversation.created_at).desc(),
+    )
+    .all()
+  )
   return [_build_conversation_out(c, db) for c in convs]
 
 

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { listDocs, createDoc, updateDoc, deleteDoc, searchKnowledge, reindexAll, listGaps, resolveGap, ignoreGap, uploadDoc } from '../api/knowledge'
+import { listDocs, createDoc, updateDoc, deleteDoc, searchKnowledge, reindexAll, listGaps, resolveGap, ignoreGap, batchIgnoreGaps, uploadDoc } from '../api/knowledge'
+import { fmtDateTime } from '../utils/time'
 
 const CATEGORIES = ['通用', '退换货', '物流', '尺码', '支付', '售后政策']
 
@@ -128,6 +129,16 @@ export default function Knowledge() {
     loadGaps()
   }
 
+  const handleIgnoreAllGaps = async () => {
+    if (!window.confirm('确定忽略全部待处理知识缺口吗？忽略后不再显示。')) return
+    try {
+      await batchIgnoreGaps([])
+      loadGaps()
+    } catch (err) {
+      alert(err.response?.data?.detail || '批量忽略失败')
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -194,7 +205,7 @@ export default function Knowledge() {
                       {doc.is_indexed ? '已索引' : '未索引'}
                     </span>
                   </td>
-                  <td className="px-5 py-3 text-gray-400">{new Date(doc.updated_at).toLocaleString('zh-CN')}</td>
+                  <td className="px-5 py-3 text-gray-400">{fmtDateTime(doc.updated_at)}</td>
                   <td className="px-5 py-3 text-right space-x-2">
                     <button onClick={() => openEdit(doc)} className="text-primary hover:underline text-xs">编辑</button>
                     <button onClick={() => handleDelete(doc.id)} className="text-red-500 hover:underline text-xs">删除</button>
@@ -210,7 +221,14 @@ export default function Knowledge() {
       <div className="bg-white rounded-xl shadow-sm p-5">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-semibold text-gray-700">知识缺口（低置信 / 未命中问题）</h3>
-          <button onClick={loadGaps} className="text-xs text-primary hover:underline">刷新</button>
+          <div className="flex items-center gap-3">
+            {gaps.length > 0 && (
+              <button onClick={handleIgnoreAllGaps} className="text-xs text-gray-400 hover:text-red-500 hover:underline">
+                全部忽略
+              </button>
+            )}
+            <button onClick={loadGaps} className="text-xs text-primary hover:underline">刷新</button>
+          </div>
         </div>
         {gapsLoading ? (
           <p className="text-sm text-gray-400">加载中...</p>
