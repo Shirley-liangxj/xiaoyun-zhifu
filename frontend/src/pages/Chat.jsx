@@ -42,6 +42,34 @@ function OrderCard({ card }) {
   )
 }
 
+// 退款/审核进度卡片（审核通过/拒绝后，买家端看到的结构化状态，而非只有一句话）
+function RefundStatusCard({ card }) {
+  if (!card || card.type !== 'refund_status') return null
+  const rejected = String(card.status || '').includes('未通过')
+  return (
+    <div className={`mt-2 rounded-xl border p-2.5 ${rejected ? 'border-orange-200 bg-orange-50' : 'border-emerald-200 bg-emerald-50'}`}>
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-semibold text-gray-700">售后进度 · {card.order_id}</span>
+        <span className={`text-[10px] px-1.5 py-0.5 rounded-full shrink-0 ${rejected ? 'bg-orange-100 text-orange-700' : 'bg-emerald-100 text-emerald-700'}`}>
+          {card.status}
+        </span>
+      </div>
+      {card.amount != null && (
+        <p className="text-[11px] text-gray-600 mt-1">涉及金额 ¥{Number(card.amount).toFixed(2)}</p>
+      )}
+      <div className="mt-1.5 flex items-center gap-1 text-[10px] text-gray-400">
+        <span className={rejected ? '' : 'text-emerald-600 font-medium'}>提交申请</span>
+        <span>→</span>
+        <span className="text-gray-500">人工审核</span>
+        <span>→</span>
+        <span className={rejected ? 'text-orange-600 font-medium' : 'text-emerald-600 font-medium'}>
+          {rejected ? '未通过' : '退款中'}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 function ActionBar({ action, loading, onConfirm }) {
   if (!action?.id) return null
   return (
@@ -99,6 +127,11 @@ function OrderItem({ order, disabled, onPick }) {
       <p className="text-[11px] text-gray-400 mt-0.5">
         {order.order_id}{order.amount != null ? ` · ¥${Number(order.amount).toFixed(2)}` : ''}
       </p>
+      {order.after_sales_status && (
+        <p className="text-[11px] mt-1 px-1.5 py-0.5 inline-block rounded bg-orange-50 text-orange-600">
+          售后：{order.after_sales_status}
+        </p>
+      )}
       {(order.express || order.tracking_no) && (
         <p className="text-[11px] text-gray-400">{order.express} {order.tracking_no}</p>
       )}
@@ -555,6 +588,7 @@ export default function Chat() {
                       <p className="whitespace-pre-wrap">{msg.content}</p>
 
                       <OrderCard card={msg.card} />
+                      <RefundStatusCard card={msg.card} />
 
                       <ActionBar action={msg.action} loading={loading} onConfirm={handleConfirm} />
 

@@ -1,9 +1,29 @@
 """知识缺口服务 - 记录与处理未命中问题"""
+import re
 from datetime import datetime
 
 from sqlalchemy.orm import Session
 
 from app.models import KnowledgeGap
+
+# 疑似测试/噪音输入：不进入知识缺口（公开买家端任何人可访问，必须防灌水）
+_TEST_QUESTION_PATTERNS = (
+  re.compile(r"^第\s*\d+\s*条"),
+  re.compile(r"测试消息|测试一下|功能测试|压测|test message", re.IGNORECASE),
+)
+_MIN_QUESTION_LEN = 2
+
+
+def _is_test_question(question: str) -> bool:
+  q = (question or "").strip()
+  if len(q) < _MIN_QUESTION_LEN:
+    return True
+  return any(p.search(q) for p in _TEST_QUESTION_PATTERNS)
+
+
+def _normalize(question: str) -> str:
+  """归一化比较键：去空白/标点、小写，避免「生气？」和「生气」分成两条缺口。"""
+  return re.sub(r"[\s，。？！?!.,'\"“”‘’、：:；;~～·]+", "", (question or "")).lower()
 
 
 def resolution_outcome(*, indexed: bool) -> dict[str, object]:
@@ -20,16 +40,19 @@ def record_knowledge_gap(
 ) -> KnowledgeGap | None:
   """
   当置信度低于阈值或无检索结果时，记录知识缺口。
-  同一问题累加 hit_count。
+  同一问题（归一化后相同）累加 hit_count；测试/噪音输入直接丢弃。
   """
   if confidence >= threshold:
     return None
+  if _is_test_question(question):
+    return None
 
-  existing = db.query(KnowledgeGap).filter(
+  norm = _normalize(question)
+  candidates = db.query(KnowledgeGap).filter(
     KnowledgeGap.company_id == company_id,
-    KnowledgeGap.question == question,
     KnowledgeGap.status == "pending",
-  ).first()
+  ).all()
+  existing = next((g for g in candidates if _normalize(g.question) == norm), None)
 
   if existing:
     existing.hit_count += 1
@@ -41,7 +64,7 @@ def record_knowledge_gap(
 
   gap = KnowledgeGap(
     company_id=company_id,
-    question=question,
+    question=question.strip(),
     last_confidence=confidence,
   )
   db.add(gap)

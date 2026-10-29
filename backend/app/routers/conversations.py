@@ -22,7 +22,7 @@ from app.schemas.conversation import (
   MessageOut,
 )
 from app.schemas.human_review import HumanReviewDecision, HumanReviewOut
-from app.services.human_review import decide_review_action, list_review_actions
+from app.services.human_review import decide_review_action, expire_stale_pending_buyer, list_review_actions
 from app.services.ai_suggestion import generate_suggestion
 from app.services.knowledge_gap import record_knowledge_gap
 from app.services.settings import get_or_create_settings
@@ -393,6 +393,8 @@ def list_conversation_reviews(
   ).first()
   if not conv:
     raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="会话不存在")
+  # 读取前先作废超时未确认的审核单，避免历史「待买家确认」卡片永远挂在会话里
+  expire_stale_pending_buyer(db, company_id=current_user.company_id)
   actions = list_review_actions(
     db,
     company_id=current_user.company_id,

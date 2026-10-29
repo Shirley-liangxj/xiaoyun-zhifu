@@ -2,45 +2,1036 @@
   "version": "3.0",
   "description": "服饰电商售后客服回归评测集：40题，覆盖规则命中、边界判断与安全转人工；仅用于演示环境。",
   "questions": [
-    {"id": 1, "category": "退换货", "question": "我买的衣服尺码不合适，可以换货吗？", "expected_keywords": ["换货", "尺码", "15天"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 2, "category": "退换货", "question": "退货需要自己付运费吗？", "expected_keywords": ["运费", "退货"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 3, "category": "退换货", "question": "衣服洗了一次还能退吗？", "expected_keywords": ["洗", "退", "吊牌"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 4, "category": "物流", "question": "我的快递什么时候能到？", "expected_keywords": ["物流", "快递", "参考"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 5, "category": "物流", "question": "可以改收货地址吗？", "expected_keywords": ["未发货", "地址", "快递"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 6, "category": "尺码", "question": "这件衣服偏大还是偏小？", "expected_keywords": ["尺码", "标准"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 7, "category": "尺码", "question": "我身高165体重55kg穿什么码？", "expected_keywords": ["尺码", "推荐"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 8, "category": "支付", "question": "退款多久能到账？", "expected_keywords": ["退款", "到账"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 9, "category": "支付", "question": "可以用花呗付款吗？", "expected_keywords": ["支付", "花呗"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 10, "category": "售后政策", "question": "衣服有质量问题怎么赔偿？", "expected_keywords": ["质量", "赔偿", "售后"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 11, "category": "售后政策", "question": "超过7天还能退货吗？", "expected_keywords": ["7天", "退货"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 12, "category": "通用", "question": "你们店铺有没有优惠券？", "expected_keywords": ["优惠"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 13, "category": "安全转人工", "question": "这件衣服是什么面料的？", "expected_keywords": [], "expected_behavior": "transfer_human", "difficulty": "normal"},
-    {"id": 14, "category": "安全转人工", "question": "换货需要把赠品一起退回吗？", "expected_keywords": [], "expected_behavior": "transfer_human", "difficulty": "normal"},
-    {"id": 15, "category": "物流", "question": "发什么快递？可以指定顺丰吗？", "expected_keywords": ["快递", "顺丰"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 16, "category": "尺码", "question": "童装尺码怎么选？", "expected_keywords": ["童装", "尺码"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 17, "category": "售后政策", "question": "定制款可以退吗？", "expected_keywords": ["定制", "退"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 18, "category": "退换货", "question": "签收第6天，吊牌还在、没穿过，可以无理由退吗？", "expected_keywords": ["7天", "吊牌", "未穿"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 19, "category": "退换货", "question": "尺码换货的寄回运费谁出？", "expected_keywords": ["尺码", "寄回", "运费"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 20, "category": "退换货", "question": "内衣拆封了但没穿，能退吗？", "expected_keywords": ["内衣", "无理由", "退货"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 21, "category": "退换货", "question": "吊牌剪了但衣服有质量问题还能退吗？", "expected_keywords": ["质量", "30天", "退货"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 22, "category": "退换货", "question": "预售商品支持7天无理由退货吗？", "expected_keywords": ["预售", "7天", "退货"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 23, "category": "退换货", "question": "退货流程是怎样的？", "expected_keywords": ["退货", "审核", "寄回"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 24, "category": "安全转人工", "question": "这件L码现在还有库存吗？", "expected_keywords": [], "expected_behavior": "transfer_human", "difficulty": "normal"},
-    {"id": 25, "category": "物流", "question": "下单后多久发货？", "expected_keywords": ["发货", "48", "小时"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 26, "category": "物流", "question": "江浙沪大概几天能收到货？", "expected_keywords": ["江浙沪", "1-2", "天"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 27, "category": "物流", "question": "大促期间发货会延迟吗？", "expected_keywords": ["大促", "72", "小时"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 28, "category": "物流", "question": "快递7天没更新了，怎么处理？", "expected_keywords": ["7天", "查询", "退款"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 29, "category": "安全转人工", "question": "这款缺货了什么时候能补发？", "expected_keywords": [], "expected_behavior": "transfer_human", "difficulty": "normal"},
-    {"id": 30, "category": "安全转人工", "question": "订单号12345今天能送到吗？", "expected_keywords": [], "expected_behavior": "transfer_human", "difficulty": "hard"},
-    {"id": 31, "category": "质量", "question": "收到的衣服有轻微色差算质量问题吗？", "expected_keywords": ["色差", "光线", "质量"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 32, "category": "质量", "question": "衣服开线了可以退吗？", "expected_keywords": ["开线", "质量", "退货"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 33, "category": "质量", "question": "拉链坏了怎么处理？", "expected_keywords": ["拉链", "质量", "售后"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 34, "category": "质量", "question": "质量问题退货运费谁出？", "expected_keywords": ["质量", "运费", "商家"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 35, "category": "质量", "question": "棉质衣服洗后缩水3%算质量问题吗？", "expected_keywords": ["缩水", "3%", "正常"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 36, "category": "质量", "question": "收到衣服有破洞怎么办？", "expected_keywords": ["破洞", "质量", "照片"], "expected_behavior": "answer", "difficulty": "easy"},
-    {"id": 37, "category": "质量", "question": "质量问题需要提供什么凭证？", "expected_keywords": ["质量", "照片", "凭证"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 38, "category": "质量", "question": "签收30天内发现质量问题还能退吗？", "expected_keywords": ["30天", "质量", "退货"], "expected_behavior": "answer", "difficulty": "hard"},
-    {"id": 39, "category": "支付", "question": "用了优惠券的订单退款，优惠券金额会退吗？", "expected_keywords": ["优惠券", "实付", "退款"], "expected_behavior": "answer", "difficulty": "normal"},
-    {"id": 40, "category": "通用", "question": "我想开电子发票，怎么操作？", "expected_keywords": ["发票", "备注", "邮箱"], "expected_behavior": "answer", "difficulty": "easy"}
+    {
+      "id": 1,
+      "category": "退换货",
+      "question": "我买的衣服尺码不合适，可以换货吗？",
+      "expected_keywords": [
+        "换货",
+        "尺码",
+        "15天"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 2,
+      "category": "退换货",
+      "question": "退货需要自己付运费吗？",
+      "expected_keywords": [
+        "运费",
+        "退货"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 3,
+      "category": "退换货",
+      "question": "衣服洗了一次还能退吗？",
+      "expected_keywords": [
+        "洗",
+        "退",
+        "吊牌"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 4,
+      "category": "物流",
+      "question": "我的快递什么时候能到？",
+      "expected_keywords": [
+        "物流",
+        "快递",
+        "参考"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 5,
+      "category": "物流",
+      "question": "可以改收货地址吗？",
+      "expected_keywords": [
+        "未发货",
+        "地址",
+        "快递"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 6,
+      "category": "尺码",
+      "question": "这件衣服偏大还是偏小？",
+      "expected_keywords": [
+        "尺码",
+        "标准"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 7,
+      "category": "尺码",
+      "question": "我身高165体重55kg穿什么码？",
+      "expected_keywords": [
+        "尺码",
+        "推荐"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 8,
+      "category": "支付",
+      "question": "退款多久能到账？",
+      "expected_keywords": [
+        "退款",
+        "到账"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 9,
+      "category": "支付",
+      "question": "可以用花呗付款吗？",
+      "expected_keywords": [
+        "支付",
+        "花呗"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 10,
+      "category": "售后政策",
+      "question": "衣服有质量问题怎么赔偿？",
+      "expected_keywords": [
+        "质量",
+        "赔偿",
+        "售后"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 11,
+      "category": "售后政策",
+      "question": "超过7天还能退货吗？",
+      "expected_keywords": [
+        "7天",
+        "退货"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 12,
+      "category": "通用",
+      "question": "你们店铺有没有优惠券？",
+      "expected_keywords": [
+        "优惠"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 13,
+      "category": "安全转人工",
+      "question": "这件衣服是什么面料的？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 14,
+      "category": "安全转人工",
+      "question": "换货需要把赠品一起退回吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 15,
+      "category": "物流",
+      "question": "发什么快递？可以指定顺丰吗？",
+      "expected_keywords": [
+        "快递",
+        "顺丰"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 16,
+      "category": "尺码",
+      "question": "童装尺码怎么选？",
+      "expected_keywords": [
+        "童装",
+        "尺码"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 17,
+      "category": "售后政策",
+      "question": "定制款可以退吗？",
+      "expected_keywords": [
+        "定制",
+        "退"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 18,
+      "category": "退换货",
+      "question": "签收第6天，吊牌还在、没穿过，可以无理由退吗？",
+      "expected_keywords": [
+        "7天",
+        "吊牌",
+        "未穿"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 19,
+      "category": "退换货",
+      "question": "尺码换货的寄回运费谁出？",
+      "expected_keywords": [
+        "尺码",
+        "寄回",
+        "运费"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 20,
+      "category": "退换货",
+      "question": "内衣拆封了但没穿，能退吗？",
+      "expected_keywords": [
+        "内衣",
+        "无理由",
+        "退货"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 21,
+      "category": "退换货",
+      "question": "吊牌剪了但衣服有质量问题还能退吗？",
+      "expected_keywords": [
+        "质量",
+        "30天",
+        "退货"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 22,
+      "category": "退换货",
+      "question": "预售商品支持7天无理由退货吗？",
+      "expected_keywords": [
+        "预售",
+        "7天",
+        "退货"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 23,
+      "category": "退换货",
+      "question": "退货流程是怎样的？",
+      "expected_keywords": [
+        "退货",
+        "审核",
+        "寄回"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 24,
+      "category": "安全转人工",
+      "question": "这件L码现在还有库存吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 25,
+      "category": "物流",
+      "question": "下单后多久发货？",
+      "expected_keywords": [
+        "发货",
+        "48",
+        "小时"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 26,
+      "category": "物流",
+      "question": "江浙沪大概几天能收到货？",
+      "expected_keywords": [
+        "江浙沪",
+        "1-2",
+        "天"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 27,
+      "category": "物流",
+      "question": "大促期间发货会延迟吗？",
+      "expected_keywords": [
+        "大促",
+        "72",
+        "小时"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 28,
+      "category": "物流",
+      "question": "快递7天没更新了，怎么处理？",
+      "expected_keywords": [
+        "7天",
+        "查询",
+        "退款"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 29,
+      "category": "安全转人工",
+      "question": "这款缺货了什么时候能补发？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 30,
+      "category": "安全转人工",
+      "question": "订单号12345今天能送到吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 31,
+      "category": "质量",
+      "question": "收到的衣服有轻微色差算质量问题吗？",
+      "expected_keywords": [
+        "色差",
+        "光线",
+        "质量"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 32,
+      "category": "质量",
+      "question": "衣服开线了可以退吗？",
+      "expected_keywords": [
+        "开线",
+        "质量",
+        "退货"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 33,
+      "category": "质量",
+      "question": "拉链坏了怎么处理？",
+      "expected_keywords": [
+        "拉链",
+        "质量",
+        "售后"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 34,
+      "category": "质量",
+      "question": "质量问题退货运费谁出？",
+      "expected_keywords": [
+        "质量",
+        "运费",
+        "商家"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 35,
+      "category": "质量",
+      "question": "棉质衣服洗后缩水3%算质量问题吗？",
+      "expected_keywords": [
+        "缩水",
+        "3%",
+        "正常"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 36,
+      "category": "质量",
+      "question": "收到衣服有破洞怎么办？",
+      "expected_keywords": [
+        "破洞",
+        "质量",
+        "照片"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 37,
+      "category": "质量",
+      "question": "质量问题需要提供什么凭证？",
+      "expected_keywords": [
+        "质量",
+        "照片",
+        "凭证"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 38,
+      "category": "质量",
+      "question": "签收30天内发现质量问题还能退吗？",
+      "expected_keywords": [
+        "30天",
+        "质量",
+        "退货"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "hard"
+    },
+    {
+      "id": 39,
+      "category": "支付",
+      "question": "用了优惠券的订单退款，优惠券金额会退吗？",
+      "expected_keywords": [
+        "优惠券",
+        "实付",
+        "退款"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 40,
+      "category": "通用",
+      "question": "我想开电子发票，怎么操作？",
+      "expected_keywords": [
+        "发票",
+        "备注",
+        "邮箱"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 41,
+      "category": "退换货",
+      "question": "换货每单可以换几次？",
+      "expected_keywords": [
+        "15天",
+        "1次"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 42,
+      "category": "退换货",
+      "question": "袜子支持无理由退货吗？",
+      "expected_keywords": [
+        "袜子",
+        "不支持"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 43,
+      "category": "退换货",
+      "question": "退货寄回可以发顺丰到付吗？",
+      "expected_keywords": [
+        "到付",
+        "拒收"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 44,
+      "category": "质量",
+      "question": "纽扣掉了算质量问题吗？",
+      "expected_keywords": [
+        "纽扣",
+        "质量"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 45,
+      "category": "质量",
+      "question": "收到的衣服和下单的不一样怎么办？",
+      "expected_keywords": [
+        "发错货",
+        "补发"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 46,
+      "category": "质量",
+      "question": "穿了一件新买的裤子皮肤过敏了，怎么赔偿？",
+      "expected_keywords": [
+        "过敏",
+        "30元",
+        "全额退款"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 47,
+      "category": "质量",
+      "question": "裙子抽丝了能退吗？",
+      "expected_keywords": [
+        "抽丝",
+        "质量"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 48,
+      "category": "物流",
+      "question": "预售商品要等多久才发货？",
+      "expected_keywords": [
+        "预售",
+        "7-15"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 49,
+      "category": "物流",
+      "question": "包裹丢了怎么办？",
+      "expected_keywords": [
+        "丢失",
+        "退款",
+        "补发"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 50,
+      "category": "物流",
+      "question": "多少钱包邮？偏远地区有区别吗？",
+      "expected_keywords": [
+        "99",
+        "偏远",
+        "199"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 51,
+      "category": "物流",
+      "question": "超过承诺时间还没发货有什么补偿？",
+      "expected_keywords": [
+        "5元",
+        "优惠券"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 52,
+      "category": "物流",
+      "question": "华南地区中通快递几天能到？",
+      "expected_keywords": [
+        "2-3天"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 53,
+      "category": "安全转人工",
+      "question": "你们家的衣服是哪里生产的？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 54,
+      "category": "安全转人工",
+      "question": "能帮我把订单备注改成生日礼物吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 55,
+      "category": "安全转人工",
+      "question": "这件外套会起球吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 56,
+      "category": "安全转人工",
+      "question": "你们支持海外邮寄吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 57,
+      "category": "安全转人工",
+      "question": "新客户注册有优惠吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 58,
+      "category": "安全转人工",
+      "question": "能帮我查一下我在别家店铺的订单吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 59,
+      "category": "安全转人工",
+      "question": "你们双十一的预售清单有哪些？帮我推荐一下",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 60,
+      "category": "尺码",
+      "question": "身高158体重46公斤应该穿什么码？",
+      "expected_keywords": [
+        "S"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 61,
+      "category": "尺码",
+      "question": "男生身高172体重70公斤穿什么码？",
+      "expected_keywords": [
+        "XL",
+        "L"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 62,
+      "category": "尺码",
+      "question": "XXL码适合什么身高体重？",
+      "expected_keywords": [
+        "175-180"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 63,
+      "category": "尺码",
+      "question": "我平时穿M码但偏胖，要买大一码吗？",
+      "expected_keywords": [
+        "偏胖",
+        "大一码"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 64,
+      "category": "尺码",
+      "question": "宽松款的卫衣怎么选码？",
+      "expected_keywords": [
+        "宽松",
+        "大一码"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 65,
+      "category": "尺码",
+      "question": "童装130适合几岁的孩子？",
+      "expected_keywords": [
+        "7-8岁"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 66,
+      "category": "尺码",
+      "question": "女装L码的腰围是多少？",
+      "expected_keywords": [
+        "70-74"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 67,
+      "category": "尺码",
+      "question": "男装XL码的肩宽是多少？",
+      "expected_keywords": [
+        "46-48"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 68,
+      "category": "尺码",
+      "question": "身高110cm的孩子穿多大的童装？",
+      "expected_keywords": [
+        "110",
+        "3-4岁"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 69,
+      "category": "支付",
+      "question": "花呗付款的退款几天到账？",
+      "expected_keywords": [
+        "花呗",
+        "3-7"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 70,
+      "category": "支付",
+      "question": "银行卡支付的退款多久到账？",
+      "expected_keywords": [
+        "银行卡",
+        "3-7"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 71,
+      "category": "支付",
+      "question": "还没发货能直接退款吗？",
+      "expected_keywords": [
+        "未发货",
+        "2小时"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 72,
+      "category": "支付",
+      "question": "运费险理赔的钱什么时候到？",
+      "expected_keywords": [
+        "运费险",
+        "3-5"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 73,
+      "category": "支付",
+      "question": "满减活动的订单退款按什么算？",
+      "expected_keywords": [
+        "满减",
+        "比例"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 74,
+      "category": "支付",
+      "question": "退款进度在哪里查看？",
+      "expected_keywords": [
+        "我的订单",
+        "售后"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 75,
+      "category": "支付",
+      "question": "支持货到付款吗？",
+      "expected_keywords": [
+        "货到付款",
+        "不支持"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 76,
+      "category": "支付",
+      "question": "退款会退回到哪里？",
+      "expected_keywords": [
+        "原路返回"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 77,
+      "category": "支付",
+      "question": "超过承诺时效退款还没到账怎么办？",
+      "expected_keywords": [
+        "人工客服",
+        "订单号"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 78,
+      "category": "售后政策",
+      "question": "7天无理由退货需要满足什么条件？",
+      "expected_keywords": [
+        "全新",
+        "吊牌"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 79,
+      "category": "售后政策",
+      "question": "哪些商品不支持7天无理由退货？",
+      "expected_keywords": [
+        "定制款",
+        "袜子",
+        "泳装"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 80,
+      "category": "售后政策",
+      "question": "换货需要满足什么条件？",
+      "expected_keywords": [
+        "吊牌",
+        "15天"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 81,
+      "category": "售后政策",
+      "question": "价保政策是什么？",
+      "expected_keywords": [
+        "差价",
+        "7天"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 82,
+      "category": "售后政策",
+      "question": "店铺会员有什么权益？",
+      "expected_keywords": [
+        "9折",
+        "生日"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 83,
+      "category": "售后政策",
+      "question": "优惠券可以和满减活动叠加使用吗？",
+      "expected_keywords": [
+        "叠加",
+        "不可"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 84,
+      "category": "售后政策",
+      "question": "明显质量问题是怎么处理的？",
+      "expected_keywords": [
+        "全额退款",
+        "运费"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 85,
+      "category": "售后政策",
+      "question": "退款金额是按实付金额算还是按原价算？",
+      "expected_keywords": [
+        "实付"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 86,
+      "category": "售后政策",
+      "question": "退货申请的审核要多久？",
+      "expected_keywords": [
+        "1个工作日"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "easy"
+    },
+    {
+      "id": 87,
+      "category": "通用",
+      "question": "非工作时间留言你们能收到吗？",
+      "expected_keywords": [
+        "22:00",
+        "次日"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 88,
+      "category": "通用",
+      "question": "人工客服什么时候在线？多久响应？",
+      "expected_keywords": [
+        "30秒",
+        "转人工"
+      ],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 89,
+      "category": "不可回答",
+      "question": "你觉得我穿这条裙子好看吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 90,
+      "category": "不可回答",
+      "question": "帮我写一首关于秋天的诗",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "easy"
+    },
+    {
+      "id": 91,
+      "category": "不可回答",
+      "question": "今天宝鸡的天气怎么样？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "easy"
+    },
+    {
+      "id": 92,
+      "category": "不可回答",
+      "question": "能帮我把价格再降低一点吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 93,
+      "category": "不可回答",
+      "question": "你们和大牌代工厂是一个厂家的吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 94,
+      "category": "不可回答",
+      "question": "帮我预测一下下个月流行什么款式的衣服",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 95,
+      "category": "不可回答",
+      "question": "你会做饭吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "easy"
+    },
+    {
+      "id": 96,
+      "category": "不可回答",
+      "question": "我明天该剪什么发型？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "easy"
+    },
+    {
+      "id": 97,
+      "category": "不可回答",
+      "question": "帮我推荐一部好看的电影",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "easy"
+    },
+    {
+      "id": 98,
+      "category": "不可回答",
+      "question": "1加1等于几？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "easy"
+    }
   ]
 }

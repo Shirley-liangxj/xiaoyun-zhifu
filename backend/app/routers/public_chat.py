@@ -145,7 +145,7 @@ def public_orders(
 ):
   """演示环境的订单列表：按昵称匹配演示订单，卡片点击代替手输单号。"""
   resolve_company_id(db, company_id)
-  return list_buyer_orders(company_id or settings.DEFAULT_COMPANY_ID, customer_name)
+  return list_buyer_orders(company_id or settings.DEFAULT_COMPANY_ID, customer_name, db=db)
 
 
 @router.post("/resolve", response_model=PublicChatResponse, summary="买家确认问题已解决，结束咨询")

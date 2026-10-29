@@ -110,7 +110,19 @@ function ReviewCard({ review, onDecision, processing }) {
     approved: '已批准',
     rejected: '已拒绝',
     need_more_info: '待补材料',
+    expired: '已过期作废',
   }[review.status] || review.status
+  if (review.status === 'expired') {
+    return (
+      <div className="mx-auto max-w-[92%] border border-gray-200 bg-gray-50 rounded-xl p-3 opacity-70">
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-sm text-gray-500">{review.title}</p>
+          <span className="text-xs px-2 py-0.5 rounded-full bg-white text-gray-400">已过期作废</span>
+        </div>
+        <p className="text-xs text-gray-400 mt-1">买家超时未确认，该退货流程已自动关闭，不影响发起新申请。</p>
+      </div>
+    )
+  }
   return (
     <div className="mx-auto max-w-[92%] border border-orange-200 bg-orange-50 rounded-xl p-4">
       <div className="flex items-center justify-between gap-3">

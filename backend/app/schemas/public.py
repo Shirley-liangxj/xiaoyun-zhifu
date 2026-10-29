@@ -77,6 +77,7 @@ class PublicOrderItemOut(BaseModel):
   express: str | None = None
   tracking_no: str | None = None
   amount: float | None = None
+  after_sales_status: str | None = None
 
 
 class BuyerActionOut(BaseModel):

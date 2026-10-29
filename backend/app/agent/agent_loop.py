@@ -23,7 +23,7 @@ from app.models import Conversation, HumanReviewAction, Message
 from app.services.ai_suggestion import generate_suggestion
 from app.services.errors import ExternalServiceError
 from app.services.knowledge_gap import record_knowledge_gap
-from app.services.human_review import add_review_event
+from app.services.human_review import add_review_event, active_refund_action
 from app.services.llm import llm_service
 from app.services.public_chat import (
   TRANSFER_NOTE,
@@ -407,6 +407,30 @@ def _build_refund_pending(
   - internal_note 只给坐席看（试算明细 + 风险说明）
   """
   result = refund_out.get("result") or {}
+  # 幂等：同一会话已有一笔进行中的退货审核单时不再重复创建
+  # （参照 Medusa：同一退货流程同时只允许一个活跃请求）
+  existing_action = active_refund_action(
+    db, company_id=company_id, conversation_id=conv.id,
+  )
+  if existing_action is not None:
+    existing_payload = {}
+    try:
+      existing_payload = json.loads(existing_action.payload or "{}")
+    except json.JSONDecodeError:
+      existing_payload = {}
+    pending = {
+      "id": existing_action.id,
+      "action": "refund_review",
+      "title": "退款建议待审核",
+      "detail": existing_action.detail,
+      "payload": existing_payload,
+      "demo": True,
+    }
+    answer = (
+      f"您已有一笔退货申请在处理中（订单 {existing_payload.get('order_id', '')}），"
+      "无需重复提交，售后客服会尽快为您跟进。"
+    )
+    return pending, answer, existing_action.detail or ""
   confirmation_id = str(uuid.uuid4())
   internal_note = refund_out.get("summary", "")
   pending = {

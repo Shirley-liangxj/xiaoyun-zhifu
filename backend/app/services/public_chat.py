@@ -151,24 +151,64 @@ ORDERS_PATH = Path(__file__).resolve().parents[1] / "data" / "orders_demo.json"
 # 订单列表允许下发给买家的字段（白名单，和 buyer_card 同口径）
 _ORDER_LIST_FIELDS = ("order_id", "product", "status", "express", "tracking_no", "amount")
 
+# 审核单状态 → 买家看得懂的售后进度（expired 视为无售后，不展示）
+_AFTER_SALES_LABELS = {
+  "pending_buyer": "退货申请待确认",
+  "waiting_review": "退货审核中",
+  "approved": "退款中",
+  "rejected": "未通过审核",
+  "need_more_info": "待补充材料",
+}
 
-def list_buyer_orders(company_id: int, customer_name: str) -> list[dict]:
+
+def _latest_after_sales_by_order(db, company_id: int) -> dict[str, str]:
+  """每个订单号取最近一张审核单的状态，映射为买家侧售后进度文案。"""
+  if db is None:
+    return {}
+  try:
+    from app.models import HumanReviewAction
+    actions = db.query(HumanReviewAction).filter(
+      HumanReviewAction.company_id == company_id,
+      HumanReviewAction.action == "refund_review",
+    ).order_by(HumanReviewAction.created_at.desc()).all()
+  except Exception:
+    return {}
+  latest: dict[str, str] = {}
+  for a in actions:
+    try:
+      order_id = (json.loads(a.payload or "{}") or {}).get("order_id")
+    except Exception:
+      continue
+    if not order_id or order_id in latest:
+      continue
+    label = _AFTER_SALES_LABELS.get(a.status)
+    if label:
+      latest[order_id] = label
+  return latest
+
+
+def list_buyer_orders(company_id: int, customer_name: str, db=None) -> list[dict]:
   """按昵称匹配演示订单，返回「我的订单」列表（买家视图）。
 
   演示环境没有真实账号体系，用 customer_hint 做归属匹配：
   昵称包含 hint 或 hint 包含昵称即算匹配；匹配不到时返回全部演示订单
   （保证买家端永远有得可点，由坐席侧标注「演示」区分）。
+  每条订单附 after_sales_status（退货/退款进度），与审核状态机联动。
   """
   try:
     raw = json.loads(ORDERS_PATH.read_text(encoding="utf-8"))
   except Exception:
     return []
+  after_sales = _latest_after_sales_by_order(db, company_id)
   name = (customer_name or "").strip()
   matched, fallback = [], []
   for o in raw:
     item = {k: o.get(k) for k in _ORDER_LIST_FIELDS}
     if not item.get("order_id"):
       continue
+    label = after_sales.get(item["order_id"])
+    if label:
+      item["after_sales_status"] = label
     fallback.append(item)
     hint = (o.get("customer_hint") or "").strip()
     if name and hint and (hint in name or name in hint):

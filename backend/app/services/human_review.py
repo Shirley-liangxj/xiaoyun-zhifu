@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from sqlalchemy.orm import Session
 
@@ -10,6 +10,48 @@ from app.models import Conversation, HumanReviewAction, HumanReviewEvent, Messag
 
 
 REVIEW_DECISIONS = {"approved", "rejected", "need_more_info"}
+
+# 待买家确认的审核单超时时长：超时未确认自动作废，
+# 避免历史测试/未完成流程的「退款建议待审核」卡片永远挂在会话里
+PENDING_BUYER_TTL_HOURS = 24
+
+
+def expire_stale_pending_buyer(db: Session, *, company_id: int) -> int:
+  """把超过 TTL 的 pending_buyer 审核单批量置为 expired，返回作废数量。"""
+  cutoff = datetime.utcnow() - timedelta(hours=PENDING_BUYER_TTL_HOURS)
+  stale = db.query(HumanReviewAction).filter(
+    HumanReviewAction.company_id == company_id,
+    HumanReviewAction.status == "pending_buyer",
+    HumanReviewAction.created_at < cutoff,
+  ).all()
+  for action in stale:
+    add_review_event(
+      db,
+      action,
+      from_status=action.status,
+      to_status="expired",
+      actor_type="system",
+      note=f"超过 {PENDING_BUYER_TTL_HOURS} 小时买家未确认，自动作废",
+    )
+    action.status = "expired"
+    action.resolved_at = datetime.utcnow()
+  if stale:
+    db.commit()
+  return len(stale)
+
+
+def active_refund_action(db: Session, *, company_id: int, conversation_id: int) -> HumanReviewAction | None:
+  """同一会话中进行中的退货审核单（待买家确认或待坐席审核）。
+
+  参照 Medusa 的约束：同一笔退货流程同时只允许一个活跃请求，
+  防止买家重复点击「申请退货」造成重复审核卡。
+  """
+  return db.query(HumanReviewAction).filter(
+    HumanReviewAction.company_id == company_id,
+    HumanReviewAction.conversation_id == conversation_id,
+    HumanReviewAction.action == "refund_review",
+    HumanReviewAction.status.in_(["pending_buyer", "waiting_review"]),
+  ).first()
 
 
 def add_review_event(
@@ -105,25 +147,35 @@ def decide_review_action(
   order_id = payload.get("order_id", "未提供")
   # 买家看到的是客服话术（role="agent" 买家端可见）；
   # 「演示/审核单/未打款」等内部语义写进 meta.internal_note 只给坐席看
+  refund_card = {
+    "type": "refund_status",
+    "order_id": order_id,
+    "amount": amount,
+  }
   if decision == "approved":
     content = (
       "好消息！您的退货申请已经通过审核啦，"
       "退款会按您原来的支付方式退回，一般 1-3 个工作日内到账，请注意查收。"
       "还有其他问题随时找我～"
     )
+    refund_card["status"] = "退款中（预计 1-3 个工作日到账）"
     internal_note = f"审核通过：订单 {order_id} 退款 ¥{amount}（演示：仅记录结果，未执行真实打款）"
     conv.status = "active"
   elif decision == "rejected":
-    content = "很抱歉，这次没能帮您通过退货审核。"
-    if action.review_note:
-      content += f"原因是：{action.review_note}。"
-    content += "如果您还有疑问，我很乐意再帮您看看。"
-    internal_note = f"审核驳回：订单 {order_id} 退款 ¥{amount}，原因：{action.review_note or '未填写'}"
+    reason = (action.review_note or "").strip() or "未满足退货条件"
+    content = (
+      f"很抱歉，这次没能帮您通过退货审核，原因是：{reason}。"
+      "您还可以选择：① 在「我的订单」里申请换货；"
+      "② 补充照片等凭证后重新申请退货；③ 回复「转人工」由客服一对一帮您处理。"
+    )
+    refund_card["status"] = "未通过审核"
+    internal_note = f"审核驳回：订单 {order_id} 退款 ¥{amount}，原因：{reason}"
     conv.status = "active"
   else:
     content = "为了让售后同事帮您准确处理，还需要您补充一点信息。"
     if action.review_note:
       content += f"麻烦补充一下：{action.review_note}。"
+    refund_card["status"] = "待补充材料"
     internal_note = f"需补充信息：订单 {order_id}，需补充：{action.review_note or '未填写'}"
     conv.status = "waiting_human"
 
@@ -133,7 +185,10 @@ def decide_review_action(
     role="agent",
     content=content,
     is_sent=True,
-    meta=json.dumps({"internal_note": internal_note}, ensure_ascii=False),
+    meta=json.dumps(
+      {"internal_note": internal_note, "card": refund_card},
+      ensure_ascii=False,
+    ),
   ))
   db.commit()
   db.refresh(action)
