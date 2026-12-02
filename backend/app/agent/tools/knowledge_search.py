@@ -51,7 +51,7 @@ def search_policy(
       "summary": f"知识库检索失败：{exc}",
     }
 
-  confidence = _calc_confidence(sources)
+  confidence = _calc_confidence(sources, q)
 
   if not sources:
     return {

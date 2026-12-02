@@ -1,0 +1,10 @@
+{
+  "n": 113,
+  "threshold": 0.44,
+  "retrieval_coverage": 96.1,
+  "avg_evidence": 0.57,
+  "transfer_rate": 32.7,
+  "rule_transfers": 29,
+  "low_conf_transfers": 8,
+  "missed_answer_ids": []
+}

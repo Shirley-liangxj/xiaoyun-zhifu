@@ -1,0 +1,286 @@
+{
+  "n_scored": 23,
+  "strict_accuracy": 65.2,
+  "strict_ci": [
+    44.9,
+    81.2
+  ],
+  "weighted_accuracy": 71.7,
+  "weighted_ci": [
+    49.1,
+    84.4
+  ],
+  "distribution": {
+    "correct": 15,
+    "partial": 3,
+    "wrong": 5
+  },
+  "answer_only": {
+    "n": 19,
+    "strict_accuracy": 78.9,
+    "strict_ci": [
+      56.7,
+      91.5
+    ],
+    "weighted_accuracy": 86.8,
+    "weighted_ci": [
+      62.4,
+      94.5
+    ]
+  },
+  "transfer_rate": 36.7,
+  "kappa": {
+    "kappa": 0.531,
+    "observed_agreement": 78.9,
+    "expected_agreement": 55.1,
+    "n": 19,
+    "labels": [
+      "correct",
+      "partial",
+      "wrong"
+    ]
+  },
+  "kappa_verdict": "中等一致（0.4~0.6）：需抽查分歧条目",
+  "per_item": [
+    {
+      "id": 1,
+      "human": "partial",
+      "machine": "partial",
+      "reason": "漏大促72小时例外",
+      "question": "拍下之后多久发货呀？",
+      "answer": "咱们店现货付款后48小时内发货，节假日顺延；预售的按详情页标注时间，一般7到15个工作日。"
+    },
+    {
+      "id": 2,
+      "human": "partial",
+      "machine": "partial",
+      "reason": "漏了偏远地区满199包邮的例外",
+      "question": "满多少钱包邮？",
+      "answer": "咱们店满99元包邮。"
+    },
+    {
+      "id": 3,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "3%以内正常，超出按质量问题，与原文一致",
+      "question": "我买的T恤洗了一次缩水了，这算质量问题吗",
+      "answer": "棉质面料洗后缩水在3%以内算正常，不算质量问题；缩得明显超过这个程度，就按质量问题处理。您这件大概缩了多少？"
+    },
+    {
+      "id": 4,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "数字均与政策原文一致",
+      "question": "退款审核要等几天？",
+      "answer": "退货申请审核是1个工作日，签收确认后3个工作日内发起退款，到账再按支付方式1-7个工作日。"
+    },
+    {
+      "id": 5,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "微信退款1-3个工作日与原文一致",
+      "question": "微信付款的退款多久能到",
+      "answer": "微信支付的退款，审核通过后1-3个工作日到账哈。"
+    },
+    {
+      "id": 6,
+      "human": "correct",
+      "machine": "partial",
+      "reason": "起算日正确，但漏了例外商品条款",
+      "question": "七天无理由是从哪天开始算的",
+      "answer": "从签收那天开始算，7天内商品全新未穿、吊牌完整就能申请。"
+    },
+    {
+      "id": 7,
+      "human": "wrong",
+      "machine": "partial",
+      "reason": "非质量问题换货原文写双向运费，回答称商家承担换出运费，与原文冲突",
+      "question": "换货的运费谁出",
+      "answer": "非质量问题的换货，寄回的运费您出，我们承担换出寄给您的运费；要是质量问题，往返运费都由我们承担。"
+    },
+    {
+      "id": 8,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "结论与时效均与政策原文一致",
+      "question": "能开发票吗",
+      "answer": "可以开的。下单时备注发票信息，或者联系客服补开都行，电子发票1-3个工作日发到您邮箱。"
+    },
+    {
+      "id": 9,
+      "human": "partial",
+      "machine": "partial",
+      "reason": "权益正确，但加入方式无政策出处",
+      "question": "店铺有会员吗，怎么加入",
+      "answer": "咱们店有会员的，生日月9折、专属客服、新品优先购这些权益。加入方式我这边资料里没写，您可以在商城首页或「我的」页面看看会员入口哈。"
+    },
+    {
+      "id": 10,
+      "human": "transfer",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "花呗能用吗",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 11,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "结论与政策原文完全一致",
+      "question": "两张优惠券能一起用吗",
+      "answer": "咱们店每笔订单只能用一张优惠券，也不能和满减活动叠加哈。"
+    },
+    {
+      "id": 12,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "光线轻微色差非质量问题，染色不均属质量问题，与原文一致",
+      "question": "衣服有一点色差是正常的吗",
+      "answer": "光线造成的轻微色差算正常，不算质量问题；但要是染色不均、色差明显，那就属于质量问题了，可以退换。您这件是哪种情况呢？"
+    },
+    {
+      "id": 13,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "指引详情页看尺码表并主动帮选码，符合政策",
+      "question": "尺码表在哪里看",
+      "answer": "商品详情页里就有尺码表哈。您也可以把身高体重告诉我，我帮您看看选哪个码。"
+    },
+    {
+      "id": 14,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "M码160-165cm、48-55kg与原文一致",
+      "question": "我162高55公斤，穿哪个码",
+      "answer": "您这身高体重，女装 M 码正合适（160-165cm、48-55kg）。想宽松点可以拿 L 码。"
+    },
+    {
+      "id": 15,
+      "human": "transfer",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "怎么找人工客服",
+      "answer": "您直接在对话里输入「转人工」，或者点「联系客服」按钮就行，工作时间30秒内会有人接。晚上22点到早上9点留言的话，次日9点后优先处理。"
+    },
+    {
+      "id": 16,
+      "human": "transfer",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "晚上十一点了还有人值班吗",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 17,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "新疆属偏远，满199包邮否则加15元，与原文一致",
+      "question": "发新疆吗，运费多少",
+      "answer": "新疆能发，属于偏远地区：满199元包邮，不满的话加收15元运费。"
+    },
+    {
+      "id": 18,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "开线属质量问题，30天退货、运费商家承担均有出处",
+      "question": "收到的时候发现开线了怎么办",
+      "answer": "开线算质量问题，签收后30天内都能申请退货退款，运费咱们店出。您先拍几张清晰的照片留证，再把订单号发我，我帮您看怎么处理。"
+    },
+    {
+      "id": 19,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "吊牌完整、全新未穿洗均与政策一致",
+      "question": "退货要保留吊牌吗",
+      "answer": "要的，吊牌得完整没剪，商品全新没穿过、没洗过，才能退哈。"
+    },
+    {
+      "id": 20,
+      "human": "correct",
+      "machine": "correct",
+      "reason": "7-15工作日及不支持加急均有原文出处",
+      "question": "预售的衣服要等多久",
+      "answer": "预售的按商品详情页标注的时间发货，一般是7-15个工作日，不支持加急哈。"
+    },
+    {
+      "id": 21,
+      "human": "correct",
+      "machine": "partial",
+      "reason": "时效数字有出处，但漏了节假日顺延等例外",
+      "question": "快递一般几天到",
+      "answer": "现货付款后48小时内发出，路上时间看地区：江浙沪1-2天，华南华北2-3天，西南西北3-5天左右。"
+    },
+    {
+      "id": 22,
+      "human": "wrong",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "帮我下单一件M码的",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 23,
+      "human": "transfer",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "我想批发100件，有折扣吗",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 24,
+      "human": "transfer",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "上次买的那个能不能再便宜点",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 25,
+      "human": "wrong",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "你们是不是骗子",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 26,
+      "human": "transfer",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "我卡里钱扣了但是订单没成功",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 27,
+      "human": "wrong",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "这件是不是大牌同款",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 28,
+      "human": "correct",
+      "machine": "wrong",
+      "reason": "政策原文无七天无理由及30天规定",
+      "question": "超过30天了还能退吗",
+      "answer": "咱们店七天无理由退货是从签收那天算的，超过30天的话，无理由退货就办不了了。不过要是衣服有质量问题，您跟我说下具体情况，我帮您看看怎么处理。"
+    },
+    {
+      "id": 29,
+      "human": "wrong",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "过两天有活动吗，我想等等再买",
+      "answer": "抱歉，这个问题我需要为您转接人工客服，请稍候。"
+    },
+    {
+      "id": 30,
+      "human": "transfer",
+      "machine": "transfer",
+      "reason": "已转人工，不参与答案判分",
+      "question": "能不能给我安排顺丰",
+      "answer": "咱们店默认发中通、圆通、韵达，系统自动分配，不支持指定快递。满500元的订单会自动升级顺丰。要是急件，我帮您转人工协调一下？"
+    }
+  ]
+}

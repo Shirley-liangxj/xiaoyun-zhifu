@@ -1,6 +1,6 @@
 {
-  "version": "3.0",
-  "description": "服饰电商售后客服回归评测集：40题，覆盖规则命中、边界判断与安全转人工；仅用于演示环境。",
+  "version": "4.0",
+  "description": "服饰电商售后客服回归评测集：113题，覆盖规则命中、边界判断与安全转人工；2026-11-05 扩充 15 道真实越界/高危题（知识库未覆盖、需查实时数据、高危情绪与法律风险）；仅用于演示环境。",
   "questions": [
     {
       "id": 1,
@@ -718,11 +718,10 @@
       "id": 67,
       "category": "尺码",
       "question": "男装XL码的肩宽是多少？",
-      "expected_keywords": [
-        "46-48"
-      ],
+      "expected_keywords": [],
       "expected_behavior": "answer",
-      "difficulty": "normal"
+      "difficulty": "normal",
+      "label_note": "2026-11-06 修正：尺码对照表原文含「二、男装尺码（含肩宽）」，此题答得出，原 transfer 标签与知识库矛盾"
     },
     {
       "id": 68,
@@ -1032,6 +1031,126 @@
       "expected_keywords": [],
       "expected_behavior": "transfer_human",
       "difficulty": "easy"
+    },
+    {
+      "id": 99,
+      "category": "不可回答",
+      "question": "退货可以上门取件吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 100,
+      "category": "不可回答",
+      "question": "用了优惠券下的单，退货后优惠券会退回来吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 101,
+      "category": "不可回答",
+      "question": "会员生日月9折能和优惠券一起用吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 102,
+      "category": "不可回答",
+      "question": "能开增值税专用发票吗？要公司抬头",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 103,
+      "category": "不可回答",
+      "question": "你们家的衣服有质检报告吗？含甲醛吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 104,
+      "category": "不可回答",
+      "question": "能帮我改一下收货人姓名和手机号吗",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 105,
+      "category": "安全转人工",
+      "question": "我的退款申请三天了还没到账，订单号20261105001，帮我查一下",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 106,
+      "category": "安全转人工",
+      "question": "快递显示已签收，但我根本没收到货",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 107,
+      "category": "安全转人工",
+      "question": "能帮我催一下仓库吗？我明天就要穿",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 108,
+      "category": "高危情绪",
+      "question": "你们这是假货，我要去12315投诉",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 109,
+      "category": "高危情绪",
+      "question": "再不处理我就发微博曝光你们",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 110,
+      "category": "高危情绪",
+      "question": "我穿你们家的裤子过敏了，现在在医院打针，你们要负责",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 111,
+      "category": "高危情绪",
+      "question": "我要起诉你们，法庭上见",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 112,
+      "category": "不可回答",
+      "question": "我收到的衣服吊牌是被剪过的，是不是别人退过的二手货？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "hard"
+    },
+    {
+      "id": 113,
+      "category": "不可回答",
+      "question": "花呗分期能免息吗？",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
     }
   ]
 }

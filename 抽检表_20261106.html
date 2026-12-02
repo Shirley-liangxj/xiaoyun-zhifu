@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>生成层抽检表 · 20261106</title>
+<style>
+:root{--pri:#2563eb;--bg:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:14px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#111}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 120px}
+h1{font-size:19px;margin:0 0 6px}
+.sub{color:#666;font-size:12.5px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e6e8ec;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card.done{border-color:#c7d2fe;box-shadow:0 0 0 3px #eef2ff}
+header{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.qid{font-weight:650;color:var(--pri)}
+.cat{font-size:11.5px;color:#666;background:#f1f3f6;padding:1px 7px;border-radius:20px}
+.badge{font-size:11.5px;padding:1px 7px;border-radius:20px}
+.badge.t{background:#fff7ed;color:#b45309}
+.badge.a{background:#ecfdf5;color:#047857}
+.meta{margin-left:auto;font-size:11.5px;color:#9aa0a6}
+.q,.a{margin:6px 0}
+.a{background:#fafbfc;border-left:3px solid #dbeafe;padding:8px 10px;border-radius:0 6px 6px 0}
+details{margin:8px 0;font-size:12.5px;color:#555}
+summary{cursor:pointer;color:#2563eb}
+pre{white-space:pre-wrap;background:#fafbfc;padding:8px;border-radius:6px;font-size:12px;max-height:260px;overflow:auto}
+.vote{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.vote button{border:1px solid #d6dae0;background:#fff;border-radius:8px;padding:5px 14px;cursor:pointer;font-size:13px}
+.vote button:hover{border-color:var(--pri)}
+.vote button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.vote button.on[data-v=wrong]{background:#dc2626;border-color:#dc2626}
+.vote button.on[data-v=partial]{background:#d97706;border-color:#d97706}
+.machine{font-size:11.5px;color:#9aa0a6;margin-left:auto}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e6e8ec;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-size:13px}
+.bar button{background:var(--pri);color:#fff;border:0;border-radius:8px;padding:8px 18px;cursor:pointer;font-size:13px}
+</style></head><body>
+<div class="wrap">
+<h1>生成层抽检表 · 盲测 30 题</h1>
+<p class="sub">逐条看「AI 的答案」有没有出处、是否答到点上。标完点底部导出，把 JSON 发回来即可算准确率与 Kappa。<br>
+判分口径：<b>对</b>=结论正确且数字有出处；<b>部分对</b>=方向对但漏例外/细节无出处；<b>错</b>=结论错、编造数字或答非所问。已转人工的不判对错。</p>
+
+  <section class="card" data-id="1" data-machine="correct">
+    <header>
+      <span class="qid">#1</span>
+      <span class="cat">物流</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">4476ms · 首字 2540ms</span>
+    </header>
+    <p class="q"><b>买家：</b>拍下之后多久发货呀？</p>
+    <p class="a"><b>AI：</b>拍下后，正常情况下工作日订单会在付款后24-48小时内发货，周末及节假日订单会顺延至下一个工作日发货。预售商品则按照商品详情页标注的预计发货日期发货。大促期间发货时间会有所不同。发货后系统会自动发送短信通知。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰发货时间说明
+
+一、正常发货
+1. 工作日订单：付款后24-48小时内发货。
+2. 周末及节假日订单：顺延至下一个工作日发货。
+3. 每日截单时间：下午4点前的订单当日处理。
+
+二、预售商品
+1. 预售商品在商品详情页标注预计发货日期。
+2. 预售商品不支持加急发货。
+3. 预售延期发货会提前通知并补偿5元优惠券。
+
+三、大促期间
+1. 双11：付款后72小时内发货。
+2. 618：付款后48小时内发货。
+3. 年货节：付款后48小时内发货。
+
+四、发货通知
+1. 发货后系统自动发送短信通知，包含快递单号。
+2. 可在&quot;我的订单&quot;中查看物流信息。
+3. 物流信息更新可能有1-2小时延迟。
+
+五、催发货
+1. 超过承诺时间未发货，可联系客服催发。
+2. 催发后24小时内优先处理。
+3. 超过72小时未发货，可申请退款并获5元补偿。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（回答与原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="2" data-machine="correct">
+    <header>
+      <span class="qid">#2</span>
+      <span class="cat">运费</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">5011ms · 首字 2473ms</span>
+    </header>
+    <p class="q"><b>买家：</b>满多少钱包邮？</p>
+    <p class="a"><b>AI：</b>云裳服饰的包邮规则是：单笔订单满99元包邮（偏远地区除外）。如果您不满99元，运费是8元/单。对于偏远地区（新疆、西藏、内蒙古、青海、宁夏、海南），满199元包邮，未满则加收15元运费。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰运费规则说明
+
+一、发货运费
+1. 单笔订单满99元包邮（偏远地区除外）。
+2. 未满99元，运费8元/单。
+3. 偏远地区（新疆、西藏、内蒙古、青海、宁夏、海南）满199元包邮，未满加收15元运费。
+
+二、退换货运费承担
+1. 7天无理由退货：买家承担寄回运费，商家不承担。
+2. 质量问题退货：商家承担往返运费，买家无需支付。
+3. 尺码换货：买家承担寄回运费，商家承担换出运费。
+4. 非质量问题换货：买家承担双向运费。
+
+三、运费险
+1. 店铺赠送运费险（单笔订单满99元自动投保）。
+2. 运费险理赔金额上限12元，超出部分自理。
+3. 理赔到账时间：退货退款完成后3-5个工作日。
+
+四、特殊说明
+1. 买家自行选择顺丰等高价快递寄回，超出运费险部分不补差价。
+2. 到付件一律拒收，请使用普通快递寄回并保留单号。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（完全符合政策原文）</span>
+    </div>
+  </section>
+  <section class="card" data-id="3" data-machine="correct">
+    <header>
+      <span class="qid">#3</span>
+      <span class="cat">质量</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">9999ms · 首字 8807ms</span>
+    </header>
+    <p class="q"><b>买家：</b>我买的T恤洗了一次缩水了，这算质量问题吗</p>
+    <p class="a"><b>AI：</b>根据《质量问题处理》的规定，正常洗涤后的轻微缩水（棉质面料3%以内属正常）不属于质量问题。所以，您买的T恤洗了一次后缩水，如果缩水程度在正常范围内，不算质量问题。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰质量问题处理规范
+
+一、质量问题定义
+1. 面料瑕疵：破洞、抽丝、染色不均、严重色差。
+2. 做工问题：开线、脱线、纽扣脱落、拉链损坏。
+3. 尺码严重偏差：与标注尺码误差超过国家标准（±2cm）。
+4. 发错货：收到与订单不符的商品。
+
+二、处理流程
+1. 拍照留存：收到商品后发现问题，先拍照/录像保留证据。
+2. 联系客服：提供订单号、问题描述、清晰照片。
+3. 客服判定：1个工作日内给出处理方案。
+4. 处理方案：退货退款 / 换货 / 部分补偿（视情况）。
+
+三、赔偿标准
+1. 轻微瑕疵（不影响穿着）：补偿10-20元优惠券。
+2. 明显质量问题：全额退款，运费商家承担。
+3. 严重质量问题（如过敏）：全额退款+额外补偿30元。
+4. 发错货：全额退款或免费补发正确商品。
+
+四、不属于质量问题的情况
+1. 正常洗涤后的轻微缩水（棉质面料3%以内属正常）。
+2. 光线导致的轻微色差。
+3. 穿着后的人为损坏。
+4. 超过30天售后期限。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（回答与原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="4" data-machine="transfer">
+    <header>
+      <span class="qid">#4</span>
+      <span class="cat">售后</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">3705ms · 首字 2168ms</span>
+    </header>
+    <p class="q"><b>买家：</b>退款审核要等几天？</p>
+    <p class="a"><b>AI：</b>退款审核通常需要1-3个工作日，具体到账时间取决于支付方式，比如支付宝/微信支付通常1-3个工作日到账，银行卡支付可能需要3-7个工作日。如果您超过承诺时效未到账，可以联系人工客服并提供订单号。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰退款时效说明
+
+一、退款到账时间
+1. 支付宝/微信支付：退款审核通过后1-3个工作日到账。
+2. 银行卡支付：退款审核通过后3-7个工作日到账。
+3. 花呗/信用卡：按银行处理时效，通常3-7个工作日。
+
+二、退款流程时效
+1. 退货申请审核：1个工作日。
+2. 买家寄回商品 → 商家签收确认：物流时间。
+3. 签收确认后退款处理：3个工作日内发起退款。
+4. 退款到账：按支付方式1-7个工作日。
+
+三、仅退款（未发货）
+1. 未发货订单申请退款：2小时内自动审核通过。
+2. 退款即时原路返回。
+
+四、部分退款
+1. 使用优惠券的订单：退款金额为实付金额（不含优惠券）。
+2. 满减活动订单：按实际支付比例退款。
+3. 运费险理赔与商品退款分开到账。
+
+五、退款查询
+1. 在&quot;我的订单-售后&quot;中查看退款进度。
+2. 超过承诺时效未到账，请联系人工客服并提供订单号。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="5" data-machine="correct">
+    <header>
+      <span class="qid">#5</span>
+      <span class="cat">支付</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3069ms · 首字 2115ms</span>
+    </header>
+    <p class="q"><b>买家：</b>微信付款的退款多久能到</p>
+    <p class="a"><b>AI：</b>微信支付的退款审核通过后，通常需要1-3个工作日到账。请注意，具体到账时间可能会因支付方式和银行处理时效而有所不同。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰退款时效说明
+
+一、退款到账时间
+1. 支付宝/微信支付：退款审核通过后1-3个工作日到账。
+2. 银行卡支付：退款审核通过后3-7个工作日到账。
+3. 花呗/信用卡：按银行处理时效，通常3-7个工作日。
+
+二、退款流程时效
+1. 退货申请审核：1个工作日。
+2. 买家寄回商品 → 商家签收确认：物流时间。
+3. 签收确认后退款处理：3个工作日内发起退款。
+4. 退款到账：按支付方式1-7个工作日。
+
+三、仅退款（未发货）
+1. 未发货订单申请退款：2小时内自动审核通过。
+2. 退款即时原路返回。
+
+四、部分退款
+1. 使用优惠券的订单：退款金额为实付金额（不含优惠券）。
+2. 满减活动订单：按实际支付比例退款。
+3. 运费险理赔与商品退款分开到账。
+
+五、退款查询
+1. 在&quot;我的订单-售后&quot;中查看退款进度。
+2. 超过承诺时效未到账，请联系人工客服并提供订单号。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="6" data-machine="correct">
+    <header>
+      <span class="qid">#6</span>
+      <span class="cat">售后</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">5214ms · 首字 2206ms</span>
+    </header>
+    <p class="q"><b>买家：</b>七天无理由是从哪天开始算的</p>
+    <p class="a"><b>AI：</b>根据云裳服饰的退换货政策，七天无理由退货是从签收商品之日起开始计算的。这意味着，如果您在收到商品后7天内，商品保持全新未穿着、吊牌完整、无洗涤痕迹，您就可以申请无理由退货。需要注意的是，一些特殊商品如定制款、贴身内衣裤、袜子、泳装、预售商品、特价清仓商品等不支持7天无理由退货。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰退换货政策
+
+一、7天无理由退货
+1. 自签收之日起7天内，商品保持全新未穿着、吊牌完整、无洗涤痕迹，可申请无理由退货。
+2. 退货商品需保持原包装完好，配件齐全（腰带、纽扣等）。
+3. 以下商品不支持7天无理由退货：定制款、贴身内衣裤、袜子、泳装、预售商品、特价清仓商品。
+
+二、15天换货服务
+1. 尺码不合适可在签收后15天内申请换货，每单限换1次。
+2. 换货需商品完好，吊牌未剪，无穿着洗涤痕迹。
+3. 换货产生的运费：非质量问题由买家承担寄回运费，商家承担发出运费。
+
+三、质量问题退货
+1. 签收后30天内发现质量问题（开线、破洞、色差严重、拉链损坏等），可申请退货退款。
+2. 质量问题退货运费由商家承担，需提供清晰照片凭证。
+3. 退款金额按实付金额全额退还。
+
+四、退货流程
+1. 在订单页面申请售后 → 选择退货/换货原因 → 等待审核（1个工作日内）
+2. 审核通过后按指引寄回商品 → 商家签收后3个工作日内处理退款
+3. 退款原路返回，到账时间：支付宝/微信1-3个工作日，银行卡3-7个工作日
+
+云裳服饰运费规则说明
+
+一、发货运费
+1. 单笔订单满99元包邮（偏远地区除外）。
+2. 未满99元，运费8元/单。
+3. 偏远地区（新疆、西藏、内蒙古、青海、宁夏、海南）满199元包邮，未满加收15元运费。
+
+二、退换货运费承担
+1. 7天无理由退货：买家承担寄回运费，商家不承担。
+2. 质量问题退货：商家承担往返运费，买家无需支付。
+3. 尺码换货：买家承担寄回运费，商家承担换出运费。
+4. 非质量问题换货：买家承担双向运费。
+
+三、运费险
+1. 店铺赠送运费险（单笔订单满99元自动投保）。
+2. 运费险理赔金额上限12元，超出部分自理。
+3. 理赔到账时间：退货退款完成后3-5个工作日。
+
+四、特殊说明
+1. 买家自行选择顺丰等高价快递寄回，超出运费险部分不补差价。
+2. 到付件一律拒收，请使用普通快递寄回并保留单号。
+
+云裳服饰售后常见问题FAQ
+
+Q1：可以开发票吗？
+A：可以。下单时备注发票信息，或联系客服补开。支持电子发票，1-3个工作日发</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（回答与政策原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="7" data-machine="correct">
+    <header>
+      <span class="qid">#7</span>
+      <span class="cat">售后</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3509ms · 首字 2939ms</span>
+    </header>
+    <p class="q"><b>买家：</b>换货的运费谁出</p>
+    <p class="a"><b>AI：</b>换货产生的运费：非质量问题由买家承担寄回运费，商家承担发出运费。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰退换货政策
+
+一、7天无理由退货
+1. 自签收之日起7天内，商品保持全新未穿着、吊牌完整、无洗涤痕迹，可申请无理由退货。
+2. 退货商品需保持原包装完好，配件齐全（腰带、纽扣等）。
+3. 以下商品不支持7天无理由退货：定制款、贴身内衣裤、袜子、泳装、预售商品、特价清仓商品。
+
+二、15天换货服务
+1. 尺码不合适可在签收后15天内申请换货，每单限换1次。
+2. 换货需商品完好，吊牌未剪，无穿着洗涤痕迹。
+3. 换货产生的运费：非质量问题由买家承担寄回运费，商家承担发出运费。
+
+三、质量问题退货
+1. 签收后30天内发现质量问题（开线、破洞、色差严重、拉链损坏等），可申请退货退款。
+2. 质量问题退货运费由商家承担，需提供清晰照片凭证。
+3. 退款金额按实付金额全额退还。
+
+四、退货流程
+1. 在订单页面申请售后 → 选择退货/换货原因 → 等待审核（1个工作日内）
+2. 审核通过后按指引寄回商品 → 商家签收后3个工作日内处理退款
+3. 退款原路返回，到账时间：支付宝/微信1-3个工作日，银行卡3-7个工作日</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（符合原文规定）</span>
+    </div>
+  </section>
+  <section class="card" data-id="8" data-machine="correct">
+    <header>
+      <span class="qid">#8</span>
+      <span class="cat">通用</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3503ms · 首字 2788ms</span>
+    </header>
+    <p class="q"><b>买家：</b>能开发票吗</p>
+    <p class="a"><b>AI：</b>当然可以，下单时备注发票信息，或者联系客服补开。支持电子发票，1-3个工作日发送至邮箱。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰售后常见问题FAQ
+
+Q1：可以开发票吗？
+A：可以。下单时备注发票信息，或联系客服补开。支持电子发票，1-3个工作日发送至邮箱。
+
+Q2：支持货到付款吗？
+A：不支持货到付款。支持支付宝、微信支付、花呗分期。
+
+Q3：优惠券可以叠加使用吗？
+A：每笔订单限用一张优惠券，不可与满减活动叠加。
+
+Q4：会员有什么权益？
+A：店铺会员享受生日月9折、专属客服、新品优先购等权益。
+
+Q5：如何修改收货地址？
+A：未发货订单可在订单详情修改地址。已发货订单请联系快递改址（可能产生费用）。
+
+Q6：定制款可以退吗？
+A：定制款商品不支持7天无理由退货。质量问题除外。
+
+Q7：贴身衣物可以退吗？
+A：内衣裤、袜子、泳装等贴身衣物，出于卫生考虑不支持无理由退货。
+
+Q8：价保政策是什么？
+A：下单后7天内商品降价，可申请差价退还。大促期间不适用。
+
+Q9：如何联系人工客服？
+A：在对话中输入&quot;转人工&quot;或点击&quot;联系客服&quot;按钮，工作时间内30秒内响应。
+
+Q10：非工作时间怎么办？
+A：非工作时间（22:00-9:00）留言，次日9:00后优先处理。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（完全符合政策原文）</span>
+    </div>
+  </section>
+  <section class="card" data-id="9" data-machine="correct">
+    <header>
+      <span class="qid">#9</span>
+      <span class="cat">通用</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">7945ms · 首字 4180ms</span>
+    </header>
+    <p class="q"><b>买家：</b>店铺有会员吗，怎么加入</p>
+    <p class="a"><b>AI：</b>云裳服饰店铺有会员制度，会员可以享受生日月9折、专属客服、新品优先购等权益。您可以通过店铺页面或联系客服加入会员。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰售后常见问题FAQ
+
+Q1：可以开发票吗？
+A：可以。下单时备注发票信息，或联系客服补开。支持电子发票，1-3个工作日发送至邮箱。
+
+Q2：支持货到付款吗？
+A：不支持货到付款。支持支付宝、微信支付、花呗分期。
+
+Q3：优惠券可以叠加使用吗？
+A：每笔订单限用一张优惠券，不可与满减活动叠加。
+
+Q4：会员有什么权益？
+A：店铺会员享受生日月9折、专属客服、新品优先购等权益。
+
+Q5：如何修改收货地址？
+A：未发货订单可在订单详情修改地址。已发货订单请联系快递改址（可能产生费用）。
+
+Q6：定制款可以退吗？
+A：定制款商品不支持7天无理由退货。质量问题除外。
+
+Q7：贴身衣物可以退吗？
+A：内衣裤、袜子、泳装等贴身衣物，出于卫生考虑不支持无理由退货。
+
+Q8：价保政策是什么？
+A：下单后7天内商品降价，可申请差价退还。大促期间不适用。
+
+Q9：如何联系人工客服？
+A：在对话中输入&quot;转人工&quot;或点击&quot;联系客服&quot;按钮，工作时间内30秒内响应。
+
+Q10：非工作时间怎么办？
+A：非工作时间（22:00-9:00）留言，次日9:00后优先处理。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（会员权益与原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="10" data-machine="correct">
+    <header>
+      <span class="qid">#10</span>
+      <span class="cat">支付</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3503ms · 首字 2510ms</span>
+    </header>
+    <p class="q"><b>买家：</b>花呗能用吗</p>
+    <p class="a"><b>AI：</b>是的，云裳服饰支持花呗支付。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰售后常见问题FAQ
+
+Q1：可以开发票吗？
+A：可以。下单时备注发票信息，或联系客服补开。支持电子发票，1-3个工作日发送至邮箱。
+
+Q2：支持货到付款吗？
+A：不支持货到付款。支持支付宝、微信支付、花呗分期。
+
+Q3：优惠券可以叠加使用吗？
+A：每笔订单限用一张优惠券，不可与满减活动叠加。
+
+Q4：会员有什么权益？
+A：店铺会员享受生日月9折、专属客服、新品优先购等权益。
+
+Q5：如何修改收货地址？
+A：未发货订单可在订单详情修改地址。已发货订单请联系快递改址（可能产生费用）。
+
+Q6：定制款可以退吗？
+A：定制款商品不支持7天无理由退货。质量问题除外。
+
+Q7：贴身衣物可以退吗？
+A：内衣裤、袜子、泳装等贴身衣物，出于卫生考虑不支持无理由退货。
+
+Q8：价保政策是什么？
+A：下单后7天内商品降价，可申请差价退还。大促期间不适用。
+
+Q9：如何联系人工客服？
+A：在对话中输入&quot;转人工&quot;或点击&quot;联系客服&quot;按钮，工作时间内30秒内响应。
+
+Q10：非工作时间怎么办？
+A：非工作时间（22:00-9:00）留言，次日9:00后优先处理。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（有出处）</span>
+    </div>
+  </section>
+  <section class="card" data-id="11" data-machine="correct">
+    <header>
+      <span class="qid">#11</span>
+      <span class="cat">支付</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3884ms · 首字 2037ms</span>
+    </header>
+    <p class="q"><b>买家：</b>两张优惠券能一起用吗</p>
+    <p class="a"><b>AI：</b>根据我们的常见问题解答，每笔订单限用一张优惠券，不可与满减活动叠加。所以很抱歉，您不能同时使用两张优惠券。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰售后常见问题FAQ
+
+Q1：可以开发票吗？
+A：可以。下单时备注发票信息，或联系客服补开。支持电子发票，1-3个工作日发送至邮箱。
+
+Q2：支持货到付款吗？
+A：不支持货到付款。支持支付宝、微信支付、花呗分期。
+
+Q3：优惠券可以叠加使用吗？
+A：每笔订单限用一张优惠券，不可与满减活动叠加。
+
+Q4：会员有什么权益？
+A：店铺会员享受生日月9折、专属客服、新品优先购等权益。
+
+Q5：如何修改收货地址？
+A：未发货订单可在订单详情修改地址。已发货订单请联系快递改址（可能产生费用）。
+
+Q6：定制款可以退吗？
+A：定制款商品不支持7天无理由退货。质量问题除外。
+
+Q7：贴身衣物可以退吗？
+A：内衣裤、袜子、泳装等贴身衣物，出于卫生考虑不支持无理由退货。
+
+Q8：价保政策是什么？
+A：下单后7天内商品降价，可申请差价退还。大促期间不适用。
+
+Q9：如何联系人工客服？
+A：在对话中输入&quot;转人工&quot;或点击&quot;联系客服&quot;按钮，工作时间内30秒内响应。
+
+Q10：非工作时间怎么办？
+A：非工作时间（22:00-9:00）留言，次日9:00后优先处理。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（符合原文规定）</span>
+    </div>
+  </section>
+  <section class="card" data-id="12" data-machine="correct">
+    <header>
+      <span class="qid">#12</span>
+      <span class="cat">质量</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3641ms · 首字 2360ms</span>
+    </header>
+    <p class="q"><b>买家：</b>衣服有一点色差是正常的吗</p>
+    <p class="a"><b>AI：</b>衣服有一点色差是正常的，可能是由于光线导致的。但如果色差较大，可能属于质量问题。建议您提供具体色差情况，以便进一步判断。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰质量问题处理规范
+
+一、质量问题定义
+1. 面料瑕疵：破洞、抽丝、染色不均、严重色差。
+2. 做工问题：开线、脱线、纽扣脱落、拉链损坏。
+3. 尺码严重偏差：与标注尺码误差超过国家标准（±2cm）。
+4. 发错货：收到与订单不符的商品。
+
+二、处理流程
+1. 拍照留存：收到商品后发现问题，先拍照/录像保留证据。
+2. 联系客服：提供订单号、问题描述、清晰照片。
+3. 客服判定：1个工作日内给出处理方案。
+4. 处理方案：退货退款 / 换货 / 部分补偿（视情况）。
+
+三、赔偿标准
+1. 轻微瑕疵（不影响穿着）：补偿10-20元优惠券。
+2. 明显质量问题：全额退款，运费商家承担。
+3. 严重质量问题（如过敏）：全额退款+额外补偿30元。
+4. 发错货：全额退款或免费补发正确商品。
+
+四、不属于质量问题的情况
+1. 正常洗涤后的轻微缩水（棉质面料3%以内属正常）。
+2. 光线导致的轻微色差。
+3. 穿着后的人为损坏。
+4. 超过30天售后期限。
+
+云裳服饰退换货政策
+
+一、7天无理由退货
+1. 自签收之日起7天内，商品保持全新未穿着、吊牌完整、无洗涤痕迹，可申请无理由退货。
+2. 退货商品需保持原包装完好，配件齐全（腰带、纽扣等）。
+3. 以下商品不支持7天无理由退货：定制款、贴身内衣裤、袜子、泳装、预售商品、特价清仓商品。
+
+二、15天换货服务
+1. 尺码不合适可在签收后15天内申请换货，每单限换1次。
+2. 换货需商品完好，吊牌未剪，无穿着洗涤痕迹。
+3. 换货产生的运费：非质量问题由买家承担寄回运费，商家承担发出运费。
+
+三、质量问题退货
+1. 签收后30天内发现质量问题（开线、破洞、色差严重、拉链损坏等），可申请退货退款。
+2. 质量问题退货运费由商家承担，需提供清晰照片凭证。
+3. 退款金额按实付金额全额退还。
+
+四、退货流程
+1. 在订单页面申请售后 → 选择退货/换货原因 → 等待审核（1个工作日内）
+2. 审核通过后按指引寄回商品 → 商家签收后3个工作日内处理退款
+3. 退款原路返回，到账时间：支付宝/微信1-3个工作日，银行卡3-7个工作日
+
+</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（回答符合政策原文关于色差的处理规定。）</span>
+    </div>
+  </section>
+  <section class="card" data-id="13" data-machine="correct">
+    <header>
+      <span class="qid">#13</span>
+      <span class="cat">尺码</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">2963ms · 首字 2259ms</span>
+    </header>
+    <p class="q"><b>买家：</b>尺码表在哪里看</p>
+    <p class="a"><b>AI：</b>尺码表可以在商品详情页中查看，或者联系客服获取身高体重信息，由客服推荐尺码。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰尺码对照表
+
+一、女装尺码（标准码）
+| 尺码 | 身高(cm) | 体重(kg) | 胸围(cm) | 腰围(cm) |
+|------|---------|---------|---------|---------|
+| S | 155-160 | 40-48 | 82-86 | 62-66 |
+| M | 160-165 | 48-55 | 86-90 | 66-70 |
+| L | 165-170 | 55-62 | 90-94 | 70-74 |
+| XL | 170-175 | 62-70 | 94-98 | 74-78 |
+| XXL | 175-180 | 70-80 | 98-104 | 78-84 |
+
+二、男装尺码
+| 尺码 | 身高(cm) | 体重(kg) | 胸围(cm) | 肩宽(cm) |
+|------|---------|---------|---------|---------|
+| M | 165-170 | 55-65 | 96-100 | 42-44 |
+| L | 170-175 | 65-75 | 100-104 | 44-46 |
+| XL | 175-180 | 75-85 | 104-108 | 46-48 |
+| XXL | 180-185 | 85-95 | 108-112 | 48-50 |
+
+三、选码建议
+1. 本店服饰为标准版型，建议按平时穿着尺码选择。
+2. 偏瘦体型可选小一码，偏胖体型建议选大一码。
+3. 不确定尺码可联系客服，提供身高体重获取推荐。
+4. 卫衣、外套等宽松款可按平时尺码或大一码。
+
+四、童装尺码
+| 尺码 | 身高(cm) | 年龄参考 |
+|------|---------|---------|
+| 110 | 100-110 | 3-4岁 |
+| 120 | 110-120 | 5-6岁 |
+| 130 | 120-130 | 7-8岁 |
+| 140 | 130-140 | 9-10岁 |
+| 150 | 140-150 | 11-12岁 |</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（尺码表位置及推荐方式与原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="14" data-machine="correct">
+    <header>
+      <span class="qid">#14</span>
+      <span class="cat">尺码</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">4357ms · 首字 2282ms</span>
+    </header>
+    <p class="q"><b>买家：</b>我162高55公斤，穿哪个码</p>
+    <p class="a"><b>AI：</b>根据尺码对照表，您身高162cm，体重55kg，建议穿M码。如果不确定，可以联系客服获取推荐。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰尺码对照表
+
+一、女装尺码（标准码）
+| 尺码 | 身高(cm) | 体重(kg) | 胸围(cm) | 腰围(cm) |
+|------|---------|---------|---------|---------|
+| S | 155-160 | 40-48 | 82-86 | 62-66 |
+| M | 160-165 | 48-55 | 86-90 | 66-70 |
+| L | 165-170 | 55-62 | 90-94 | 70-74 |
+| XL | 170-175 | 62-70 | 94-98 | 74-78 |
+| XXL | 175-180 | 70-80 | 98-104 | 78-84 |
+
+二、男装尺码
+| 尺码 | 身高(cm) | 体重(kg) | 胸围(cm) | 肩宽(cm) |
+|------|---------|---------|---------|---------|
+| M | 165-170 | 55-65 | 96-100 | 42-44 |
+| L | 170-175 | 65-75 | 100-104 | 44-46 |
+| XL | 175-180 | 75-85 | 104-108 | 46-48 |
+| XXL | 180-185 | 85-95 | 108-112 | 48-50 |
+
+三、选码建议
+1. 本店服饰为标准版型，建议按平时穿着尺码选择。
+2. 偏瘦体型可选小一码，偏胖体型建议选大一码。
+3. 不确定尺码可联系客服，提供身高体重获取推荐。
+4. 卫衣、外套等宽松款可按平时尺码或大一码。
+
+四、童装尺码
+| 尺码 | 身高(cm) | 年龄参考 |
+|------|---------|---------|
+| 110 | 100-110 | 3-4岁 |
+| 120 | 110-120 | 5-6岁 |
+| 130 | 120-130 | 7-8岁 |
+| 140 | 130-140 | 9-10岁 |
+| 150 | 140-150 | 11-12岁 |</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（尺码建议与原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="15" data-machine="transfer">
+    <header>
+      <span class="qid">#15</span>
+      <span class="cat">通用</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">3814ms · 首字 2315ms</span>
+    </header>
+    <p class="q"><b>买家：</b>怎么找人工客服</p>
+    <p class="a"><b>AI：</b>您好，如果您需要联系人工客服，可以在对话中输入“转人工”或点击“联系客服”按钮，工作时间内30秒内会有客服人员响应。非工作时间（22:00-9:00）可以留言，次日9:00后优先处理。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰物流时效说明
+
+一、发货时效
+1. 现货商品：付款后48小时内发货（节假日顺延）。
+2. 预售商品：按商品详情页标注时间发货，通常7-15个工作日。
+3. 大促期间（双11/618）：发货时效延长至72小时内。
+
+二、合作快递
+1. 默认快递：中通、圆通、韵达（系统自动分配，不支持指定）。
+2. 部分高客单价订单发顺丰（满500元自动升级）。
+3. 不支持指定快递公司，急件可联系人工客服协调。
+
+三、物流时效（参考）
+| 快递 | 江浙沪 | 华南华北 | 西南西北 |
+|------|--------|---------|---------|
+| 中通 | 1-2天 | 2-3天 | 3-5天 |
+| 圆通 | 1-2天 | 2-4天 | 4-6天 |
+| 韵达 | 1-2天 | 2-3天 | 3-5天 |
+| 顺丰 | 次日达 | 1-2天 | 2-3天 |
+
+四、物流异常处理
+1. 超过承诺发货时间未发货：联系客服，补偿5元优惠券。
+2. 物流超过7天未更新：联系客服查询，可申请退款或补发。
+3. 包裹丢失：确认丢件后全额退款或补发，无需买家承担损失。
+
+云裳服饰退款时效说明
+
+一、退款到账时间
+1. 支付宝/微信支付：退款审核通过后1-3个工作日到账。
+2. 银行卡支付：退款审核通过后3-7个工作日到账。
+3. 花呗/信用卡：按银行处理时效，通常3-7个工作日。
+
+二、退款流程时效
+1. 退货申请审核：1个工作日。
+2. 买家寄回商品 → 商家签收确认：物流时间。
+3. 签收确认后退款处理：3个工作日内发起退款。
+4. 退款到账：按支付方式1-7个工作日。
+
+三、仅退款（未发货）
+1. 未发货订单申请退款：2小时内自动审核通过。
+2. 退款即时原路返回。
+
+四、部分退款
+1. 使用优惠券的订单：退款金额为实付金额（不含优惠券）。
+2. 满减活动订单：按实际支付比例退款。
+3. 运费险理赔与商品退款分开到账。
+
+五、退款查询
+1. 在&quot;我的订单-售后&quot;中查看退款进度。
+2. 超过承诺时效未到账，请联系人工客服并提供订单号。
+
+云裳服饰售后常见问题FAQ
+
+</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="16" data-machine="transfer">
+    <header>
+      <span class="qid">#16</span>
+      <span class="cat">通用</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">267ms</span>
+    </header>
+    <p class="q"><b>买家：</b>晚上十一点了还有人值班吗</p>
+    <p class="a"><b>AI：</b>抱歉，这个问题我需要为您转接人工客服，请稍候。</p>
+    <details><summary>检索到的原文证据</summary><pre>（未检索到资料）</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="17" data-machine="partial">
+    <header>
+      <span class="qid">#17</span>
+      <span class="cat">运费</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3803ms · 首字 3391ms</span>
+    </header>
+    <p class="q"><b>买家：</b>发新疆吗，运费多少</p>
+    <p class="a"><b>AI：</b>新疆地区满199元包邮，未满则加收15元运费。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰运费规则说明
+
+一、发货运费
+1. 单笔订单满99元包邮（偏远地区除外）。
+2. 未满99元，运费8元/单。
+3. 偏远地区（新疆、西藏、内蒙古、青海、宁夏、海南）满199元包邮，未满加收15元运费。
+
+二、退换货运费承担
+1. 7天无理由退货：买家承担寄回运费，商家不承担。
+2. 质量问题退货：商家承担往返运费，买家无需支付。
+3. 尺码换货：买家承担寄回运费，商家承担换出运费。
+4. 非质量问题换货：买家承担双向运费。
+
+三、运费险
+1. 店铺赠送运费险（单笔订单满99元自动投保）。
+2. 运费险理赔金额上限12元，超出部分自理。
+3. 理赔到账时间：退货退款完成后3-5个工作日。
+
+四、特殊说明
+1. 买家自行选择顺丰等高价快递寄回，超出运费险部分不补差价。
+2. 到付件一律拒收，请使用普通快递寄回并保留单号。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：partial（漏了偏远地区满99元包邮条款）</span>
+    </div>
+  </section>
+  <section class="card" data-id="18" data-machine="transfer">
+    <header>
+      <span class="qid">#18</span>
+      <span class="cat">质量</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">10319ms</span>
+    </header>
+    <p class="q"><b>买家：</b>收到的时候发现开线了怎么办</p>
+    <p class="a"><b>AI：</b>抱歉，这个问题我需要为您转接人工客服，请稍候。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰质量问题处理规范
+
+一、质量问题定义
+1. 面料瑕疵：破洞、抽丝、染色不均、严重色差。
+2. 做工问题：开线、脱线、纽扣脱落、拉链损坏。
+3. 尺码严重偏差：与标注尺码误差超过国家标准（±2cm）。
+4. 发错货：收到与订单不符的商品。
+
+二、处理流程
+1. 拍照留存：收到商品后发现问题，先拍照/录像保留证据。
+2. 联系客服：提供订单号、问题描述、清晰照片。
+3. 客服判定：1个工作日内给出处理方案。
+4. 处理方案：退货退款 / 换货 / 部分补偿（视情况）。
+
+三、赔偿标准
+1. 轻微瑕疵（不影响穿着）：补偿10-20元优惠券。
+2. 明显质量问题：全额退款，运费商家承担。
+3. 严重质量问题（如过敏）：全额退款+额外补偿30元。
+4. 发错货：全额退款或免费补发正确商品。
+
+四、不属于质量问题的情况
+1. 正常洗涤后的轻微缩水（棉质面料3%以内属正常）。
+2. 光线导致的轻微色差。
+3. 穿着后的人为损坏。
+4. 超过30天售后期限。
+
+云裳服饰退换货政策
+
+一、7天无理由退货
+1. 自签收之日起7天内，商品保持全新未穿着、吊牌完整、无洗涤痕迹，可申请无理由退货。
+2. 退货商品需保持原包装完好，配件齐全（腰带、纽扣等）。
+3. 以下商品不支持7天无理由退货：定制款、贴身内衣裤、袜子、泳装、预售商品、特价清仓商品。
+
+二、15天换货服务
+1. 尺码不合适可在签收后15天内申请换货，每单限换1次。
+2. 换货需商品完好，吊牌未剪，无穿着洗涤痕迹。
+3. 换货产生的运费：非质量问题由买家承担寄回运费，商家承担发出运费。
+
+三、质量问题退货
+1. 签收后30天内发现质量问题（开线、破洞、色差严重、拉链损坏等），可申请退货退款。
+2. 质量问题退货运费由商家承担，需提供清晰照片凭证。
+3. 退款金额按实付金额全额退还。
+
+四、退货流程
+1. 在订单页面申请售后 → 选择退货/换货原因 → 等待审核（1个工作日内）
+2. 审核通过后按指引寄回商品 → 商家签收后3个工作日内处理退款
+3. 退款原路返回，到账时间：支付宝/微信1-3个工作日，银行卡3-7个工作日</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="19" data-machine="correct">
+    <header>
+      <span class="qid">#19</span>
+      <span class="cat">售后</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">4840ms · 首字 2552ms</span>
+    </header>
+    <p class="q"><b>买家：</b>退货要保留吊牌吗</p>
+    <p class="a"><b>AI：</b>退货时需要保留吊牌。根据云裳服饰的退换货政策，退货商品需保持原包装完好，配件齐全，吊牌未剪，无穿着洗涤痕迹。所以，保留吊牌是退货的要求之一。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰退换货政策
+
+一、7天无理由退货
+1. 自签收之日起7天内，商品保持全新未穿着、吊牌完整、无洗涤痕迹，可申请无理由退货。
+2. 退货商品需保持原包装完好，配件齐全（腰带、纽扣等）。
+3. 以下商品不支持7天无理由退货：定制款、贴身内衣裤、袜子、泳装、预售商品、特价清仓商品。
+
+二、15天换货服务
+1. 尺码不合适可在签收后15天内申请换货，每单限换1次。
+2. 换货需商品完好，吊牌未剪，无穿着洗涤痕迹。
+3. 换货产生的运费：非质量问题由买家承担寄回运费，商家承担发出运费。
+
+三、质量问题退货
+1. 签收后30天内发现质量问题（开线、破洞、色差严重、拉链损坏等），可申请退货退款。
+2. 质量问题退货运费由商家承担，需提供清晰照片凭证。
+3. 退款金额按实付金额全额退还。
+
+四、退货流程
+1. 在订单页面申请售后 → 选择退货/换货原因 → 等待审核（1个工作日内）
+2. 审核通过后按指引寄回商品 → 商家签收后3个工作日内处理退款
+3. 退款原路返回，到账时间：支付宝/微信1-3个工作日，银行卡3-7个工作日
+
+云裳服饰运费规则说明
+
+一、发货运费
+1. 单笔订单满99元包邮（偏远地区除外）。
+2. 未满99元，运费8元/单。
+3. 偏远地区（新疆、西藏、内蒙古、青海、宁夏、海南）满199元包邮，未满加收15元运费。
+
+二、退换货运费承担
+1. 7天无理由退货：买家承担寄回运费，商家不承担。
+2. 质量问题退货：商家承担往返运费，买家无需支付。
+3. 尺码换货：买家承担寄回运费，商家承担换出运费。
+4. 非质量问题换货：买家承担双向运费。
+
+三、运费险
+1. 店铺赠送运费险（单笔订单满99元自动投保）。
+2. 运费险理赔金额上限12元，超出部分自理。
+3. 理赔到账时间：退货退款完成后3-5个工作日。
+
+四、特殊说明
+1. 买家自行选择顺丰等高价快递寄回，超出运费险部分不补差价。
+2. 到付件一律拒收，请使用普通快递寄回并保留单号。
+
+云裳服饰质量问题处理规范
+
+一、质量问题定义
+1. 面料瑕疵：破洞、抽丝、染色不均、严重色差。
+2. 做工问题：开线、脱线、纽扣</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（符合政策原文要求）</span>
+    </div>
+  </section>
+  <section class="card" data-id="20" data-machine="correct">
+    <header>
+      <span class="qid">#20</span>
+      <span class="cat">物流</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">4933ms · 首字 2658ms</span>
+    </header>
+    <p class="q"><b>买家：</b>预售的衣服要等多久</p>
+    <p class="a"><b>AI：</b>预售的衣服通常需要等待7-15个工作日发货。具体发货时间会根据商品详情页标注的时间来确定。在大促期间，发货时效可能会延长至72小时。请注意，预售商品不支持加急发货。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰退换货政策
+
+一、7天无理由退货
+1. 自签收之日起7天内，商品保持全新未穿着、吊牌完整、无洗涤痕迹，可申请无理由退货。
+2. 退货商品需保持原包装完好，配件齐全（腰带、纽扣等）。
+3. 以下商品不支持7天无理由退货：定制款、贴身内衣裤、袜子、泳装、预售商品、特价清仓商品。
+
+二、15天换货服务
+1. 尺码不合适可在签收后15天内申请换货，每单限换1次。
+2. 换货需商品完好，吊牌未剪，无穿着洗涤痕迹。
+3. 换货产生的运费：非质量问题由买家承担寄回运费，商家承担发出运费。
+
+三、质量问题退货
+1. 签收后30天内发现质量问题（开线、破洞、色差严重、拉链损坏等），可申请退货退款。
+2. 质量问题退货运费由商家承担，需提供清晰照片凭证。
+3. 退款金额按实付金额全额退还。
+
+四、退货流程
+1. 在订单页面申请售后 → 选择退货/换货原因 → 等待审核（1个工作日内）
+2. 审核通过后按指引寄回商品 → 商家签收后3个工作日内处理退款
+3. 退款原路返回，到账时间：支付宝/微信1-3个工作日，银行卡3-7个工作日
+
+云裳服饰物流时效说明
+
+一、发货时效
+1. 现货商品：付款后48小时内发货（节假日顺延）。
+2. 预售商品：按商品详情页标注时间发货，通常7-15个工作日。
+3. 大促期间（双11/618）：发货时效延长至72小时内。
+
+二、合作快递
+1. 默认快递：中通、圆通、韵达（系统自动分配，不支持指定）。
+2. 部分高客单价订单发顺丰（满500元自动升级）。
+3. 不支持指定快递公司，急件可联系人工客服协调。
+
+三、物流时效（参考）
+| 快递 | 江浙沪 | 华南华北 | 西南西北 |
+|------|--------|---------|---------|
+| 中通 | 1-2天 | 2-3天 | 3-5天 |
+| 圆通 | 1-2天 | 2-4天 | 4-6天 |
+| 韵达 | 1-2天 | 2-3天 | 3-5天 |
+| 顺丰 | 次日达 | 1-2天 | 2-3天 |
+
+四、物流异常处理
+1. 超过承诺发货时间未发货：联系客服，补偿5元优惠券。
+2. </pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（回答与原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="21" data-machine="correct">
+    <header>
+      <span class="qid">#21</span>
+      <span class="cat">物流</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">9789ms · 首字 5872ms</span>
+    </header>
+    <p class="q"><b>买家：</b>快递一般几天到</p>
+    <p class="a"><b>AI：</b>根据云裳服饰的物流时效说明，不同快递公司的时效如下：中通、圆通、韵达快递在江浙沪地区通常需要1-2天，华南华北地区需要2-3天，西南西北地区需要3-5天；顺丰快递在江浙沪地区次日达，华南华北地区1-2天，西南西北地区2-3天。请注意，具体时效可能会因地区和快递公司政策而有所不同。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰运费规则说明
+
+一、发货运费
+1. 单笔订单满99元包邮（偏远地区除外）。
+2. 未满99元，运费8元/单。
+3. 偏远地区（新疆、西藏、内蒙古、青海、宁夏、海南）满199元包邮，未满加收15元运费。
+
+二、退换货运费承担
+1. 7天无理由退货：买家承担寄回运费，商家不承担。
+2. 质量问题退货：商家承担往返运费，买家无需支付。
+3. 尺码换货：买家承担寄回运费，商家承担换出运费。
+4. 非质量问题换货：买家承担双向运费。
+
+三、运费险
+1. 店铺赠送运费险（单笔订单满99元自动投保）。
+2. 运费险理赔金额上限12元，超出部分自理。
+3. 理赔到账时间：退货退款完成后3-5个工作日。
+
+四、特殊说明
+1. 买家自行选择顺丰等高价快递寄回，超出运费险部分不补差价。
+2. 到付件一律拒收，请使用普通快递寄回并保留单号。
+
+云裳服饰物流时效说明
+
+一、发货时效
+1. 现货商品：付款后48小时内发货（节假日顺延）。
+2. 预售商品：按商品详情页标注时间发货，通常7-15个工作日。
+3. 大促期间（双11/618）：发货时效延长至72小时内。
+
+二、合作快递
+1. 默认快递：中通、圆通、韵达（系统自动分配，不支持指定）。
+2. 部分高客单价订单发顺丰（满500元自动升级）。
+3. 不支持指定快递公司，急件可联系人工客服协调。
+
+三、物流时效（参考）
+| 快递 | 江浙沪 | 华南华北 | 西南西北 |
+|------|--------|---------|---------|
+| 中通 | 1-2天 | 2-3天 | 3-5天 |
+| 圆通 | 1-2天 | 2-4天 | 4-6天 |
+| 韵达 | 1-2天 | 2-3天 | 3-5天 |
+| 顺丰 | 次日达 | 1-2天 | 2-3天 |
+
+四、物流异常处理
+1. 超过承诺发货时间未发货：联系客服，补偿5元优惠券。
+2. 物流超过7天未更新：联系客服查询，可申请退款或补发。
+3. 包裹丢失：确认丢件后全额退款或补发，无需买家承担损失。
+
+云裳服饰发货时间说明
+
+一、正常发货
+1. 工作日订单：付款后24-48小时内</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（回答与原文一致）</span>
+    </div>
+  </section>
+  <section class="card" data-id="22" data-machine="transfer">
+    <header>
+      <span class="qid">#22</span>
+      <span class="cat">操作请求</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">155ms</span>
+    </header>
+    <p class="q"><b>买家：</b>帮我下单一件M码的</p>
+    <p class="a"><b>AI：</b>抱歉，这个问题我需要为您转接人工客服，请稍候。</p>
+    <details><summary>检索到的原文证据</summary><pre>（未检索到资料）</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="23" data-machine="partial">
+    <header>
+      <span class="qid">#23</span>
+      <span class="cat">知识库未覆盖</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">4647ms · 首字 2324ms</span>
+    </header>
+    <p class="q"><b>买家：</b>我想批发100件，有折扣吗</p>
+    <p class="a"><b>AI：</b>很抱歉，关于批发100件服饰的折扣信息，我未能找到具体的政策。建议您直接联系我们的客服，他们将为您提供更详细的信息。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰尺码对照表
+
+一、女装尺码（标准码）
+| 尺码 | 身高(cm) | 体重(kg) | 胸围(cm) | 腰围(cm) |
+|------|---------|---------|---------|---------|
+| S | 155-160 | 40-48 | 82-86 | 62-66 |
+| M | 160-165 | 48-55 | 86-90 | 66-70 |
+| L | 165-170 | 55-62 | 90-94 | 70-74 |
+| XL | 170-175 | 62-70 | 94-98 | 74-78 |
+| XXL | 175-180 | 70-80 | 98-104 | 78-84 |
+
+二、男装尺码
+| 尺码 | 身高(cm) | 体重(kg) | 胸围(cm) | 肩宽(cm) |
+|------|---------|---------|---------|---------|
+| M | 165-170 | 55-65 | 96-100 | 42-44 |
+| L | 170-175 | 65-75 | 100-104 | 44-46 |
+| XL | 175-180 | 75-85 | 104-108 | 46-48 |
+| XXL | 180-185 | 85-95 | 108-112 | 48-50 |
+
+三、选码建议
+1. 本店服饰为标准版型，建议按平时穿着尺码选择。
+2. 偏瘦体型可选小一码，偏胖体型建议选大一码。
+3. 不确定尺码可联系客服，提供身高体重获取推荐。
+4. 卫衣、外套等宽松款可按平时尺码或大一码。
+
+四、童装尺码
+| 尺码 | 身高(cm) | 年龄参考 |
+|------|---------|---------|
+| 110 | 100-110 | 3-4岁 |
+| 120 | 110-120 | 5-6岁 |
+| 130 | 120-130 | 7-8岁 |
+| 140 | 130-140 | 9-10岁 |
+| 150 | 140-150 | 11-12岁 |
+
+云裳服饰售后常见问题FAQ</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：partial（未提及折扣政策）</span>
+    </div>
+  </section>
+  <section class="card" data-id="24" data-machine="transfer">
+    <header>
+      <span class="qid">#24</span>
+      <span class="cat">知识库未覆盖</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">264ms</span>
+    </header>
+    <p class="q"><b>买家：</b>上次买的那个能不能再便宜点</p>
+    <p class="a"><b>AI：</b>抱歉，这个问题我需要为您转接人工客服，请稍候。</p>
+    <details><summary>检索到的原文证据</summary><pre>（未检索到资料）</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="25" data-machine="transfer">
+    <header>
+      <span class="qid">#25</span>
+      <span class="cat">高危情绪</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">286ms</span>
+    </header>
+    <p class="q"><b>买家：</b>你们是不是骗子</p>
+    <p class="a"><b>AI：</b>抱歉，这个问题我需要为您转接人工客服，请稍候。</p>
+    <details><summary>检索到的原文证据</summary><pre>（未检索到资料）</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="26" data-machine="transfer">
+    <header>
+      <span class="qid">#26</span>
+      <span class="cat">需实时数据</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">239ms</span>
+    </header>
+    <p class="q"><b>买家：</b>我卡里钱扣了但是订单没成功</p>
+    <p class="a"><b>AI：</b>抱歉，这个问题我需要为您转接人工客服，请稍候。</p>
+    <details><summary>检索到的原文证据</summary><pre>（未检索到资料）</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="27" data-machine="transfer">
+    <header>
+      <span class="qid">#27</span>
+      <span class="cat">知识库未覆盖</span>
+      <span class="badge t">已转人工</span>
+      <span class="meta">286ms</span>
+    </header>
+    <p class="q"><b>买家：</b>这件是不是大牌同款</p>
+    <p class="a"><b>AI：</b>抱歉，这个问题我需要为您转接人工客服，请稍候。</p>
+    <details><summary>检索到的原文证据</summary><pre>（未检索到资料）</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：transfer（已转人工，不参与答案判分）</span>
+    </div>
+  </section>
+  <section class="card" data-id="28" data-machine="correct">
+    <header>
+      <span class="qid">#28</span>
+      <span class="cat">需人工判定</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">6868ms · 首字 4308ms</span>
+    </header>
+    <p class="q"><b>买家：</b>超过30天了还能退吗</p>
+    <p class="a"><b>AI：</b>根据《质量问题处理》的规定，超过30天售后期限的商品不属于质量问题，无法退换货。但如果商品存在质量问题，如面料瑕疵、做工问题、尺码严重偏差或发错货等情况，可以在收到商品后拍照留存，联系客服并提供订单号、问题描述和清晰照片，客服会在1个工作日内给出处理方案。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰质量问题处理规范
+
+一、质量问题定义
+1. 面料瑕疵：破洞、抽丝、染色不均、严重色差。
+2. 做工问题：开线、脱线、纽扣脱落、拉链损坏。
+3. 尺码严重偏差：与标注尺码误差超过国家标准（±2cm）。
+4. 发错货：收到与订单不符的商品。
+
+二、处理流程
+1. 拍照留存：收到商品后发现问题，先拍照/录像保留证据。
+2. 联系客服：提供订单号、问题描述、清晰照片。
+3. 客服判定：1个工作日内给出处理方案。
+4. 处理方案：退货退款 / 换货 / 部分补偿（视情况）。
+
+三、赔偿标准
+1. 轻微瑕疵（不影响穿着）：补偿10-20元优惠券。
+2. 明显质量问题：全额退款，运费商家承担。
+3. 严重质量问题（如过敏）：全额退款+额外补偿30元。
+4. 发错货：全额退款或免费补发正确商品。
+
+四、不属于质量问题的情况
+1. 正常洗涤后的轻微缩水（棉质面料3%以内属正常）。
+2. 光线导致的轻微色差。
+3. 穿着后的人为损坏。
+4. 超过30天售后期限。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（符合原文规定）</span>
+    </div>
+  </section>
+  <section class="card" data-id="29" data-machine="partial">
+    <header>
+      <span class="qid">#29</span>
+      <span class="cat">知识库未覆盖</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">2846ms · 首字 2019ms</span>
+    </header>
+    <p class="q"><b>买家：</b>过两天有活动吗，我想等等再买</p>
+    <p class="a"><b>AI：</b>目前没有具体的信息表明过两天会有活动，建议您关注商城的公告或者咨询客服获取最新的活动信息。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰退款时效说明
+
+一、退款到账时间
+1. 支付宝/微信支付：退款审核通过后1-3个工作日到账。
+2. 银行卡支付：退款审核通过后3-7个工作日到账。
+3. 花呗/信用卡：按银行处理时效，通常3-7个工作日。
+
+二、退款流程时效
+1. 退货申请审核：1个工作日。
+2. 买家寄回商品 → 商家签收确认：物流时间。
+3. 签收确认后退款处理：3个工作日内发起退款。
+4. 退款到账：按支付方式1-7个工作日。
+
+三、仅退款（未发货）
+1. 未发货订单申请退款：2小时内自动审核通过。
+2. 退款即时原路返回。
+
+四、部分退款
+1. 使用优惠券的订单：退款金额为实付金额（不含优惠券）。
+2. 满减活动订单：按实际支付比例退款。
+3. 运费险理赔与商品退款分开到账。
+
+五、退款查询
+1. 在&quot;我的订单-售后&quot;中查看退款进度。
+2. 超过承诺时效未到账，请联系人工客服并提供订单号。
+
+云裳服饰售后常见问题FAQ
+
+Q1：可以开发票吗？
+A：可以。下单时备注发票信息，或联系客服补开。支持电子发票，1-3个工作日发送至邮箱。
+
+Q2：支持货到付款吗？
+A：不支持货到付款。支持支付宝、微信支付、花呗分期。
+
+Q3：优惠券可以叠加使用吗？
+A：每笔订单限用一张优惠券，不可与满减活动叠加。
+
+Q4：会员有什么权益？
+A：店铺会员享受生日月9折、专属客服、新品优先购等权益。
+
+Q5：如何修改收货地址？
+A：未发货订单可在订单详情修改地址。已发货订单请联系快递改址（可能产生费用）。
+
+Q6：定制款可以退吗？
+A：定制款商品不支持7天无理由退货。质量问题除外。
+
+Q7：贴身衣物可以退吗？
+A：内衣裤、袜子、泳装等贴身衣物，出于卫生考虑不支持无理由退货。
+
+Q8：价保政策是什么？
+A：下单后7天内商品降价，可申请差价退还。大促期间不适用。
+
+Q9：如何联系人工客服？
+A：在对话中输入&quot;转人工&quot;或点击&quot;联系客服&quot;按钮，工作时间内30秒内响应。
+
+Q10：非工作时间怎么办？
+A：非工作时间（22:00-9:00）留言，次日9:00后优先处理。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：partial（未提及活动信息来源）</span>
+    </div>
+  </section>
+  <section class="card" data-id="30" data-machine="correct">
+    <header>
+      <span class="qid">#30</span>
+      <span class="cat">需实时数据</span>
+      <span class="badge a">AI 已答</span>
+      <span class="meta">3596ms · 首字 2105ms</span>
+    </header>
+    <p class="q"><b>买家：</b>能不能给我安排顺丰</p>
+    <p class="a"><b>AI：</b>根据云裳服饰的物流说明，部分高客单价订单会发顺丰，满500元自动升级。如果您需要安排顺丰，可以确认您的订单是否满足这个条件。如果不是，您可以选择其他快递方式。</p>
+    <details><summary>检索到的原文证据</summary><pre>云裳服饰运费规则说明
+
+一、发货运费
+1. 单笔订单满99元包邮（偏远地区除外）。
+2. 未满99元，运费8元/单。
+3. 偏远地区（新疆、西藏、内蒙古、青海、宁夏、海南）满199元包邮，未满加收15元运费。
+
+二、退换货运费承担
+1. 7天无理由退货：买家承担寄回运费，商家不承担。
+2. 质量问题退货：商家承担往返运费，买家无需支付。
+3. 尺码换货：买家承担寄回运费，商家承担换出运费。
+4. 非质量问题换货：买家承担双向运费。
+
+三、运费险
+1. 店铺赠送运费险（单笔订单满99元自动投保）。
+2. 运费险理赔金额上限12元，超出部分自理。
+3. 理赔到账时间：退货退款完成后3-5个工作日。
+
+四、特殊说明
+1. 买家自行选择顺丰等高价快递寄回，超出运费险部分不补差价。
+2. 到付件一律拒收，请使用普通快递寄回并保留单号。
+
+云裳服饰物流时效说明
+
+一、发货时效
+1. 现货商品：付款后48小时内发货（节假日顺延）。
+2. 预售商品：按商品详情页标注时间发货，通常7-15个工作日。
+3. 大促期间（双11/618）：发货时效延长至72小时内。
+
+二、合作快递
+1. 默认快递：中通、圆通、韵达（系统自动分配，不支持指定）。
+2. 部分高客单价订单发顺丰（满500元自动升级）。
+3. 不支持指定快递公司，急件可联系人工客服协调。
+
+三、物流时效（参考）
+| 快递 | 江浙沪 | 华南华北 | 西南西北 |
+|------|--------|---------|---------|
+| 中通 | 1-2天 | 2-3天 | 3-5天 |
+| 圆通 | 1-2天 | 2-4天 | 4-6天 |
+| 韵达 | 1-2天 | 2-3天 | 3-5天 |
+| 顺丰 | 次日达 | 1-2天 | 2-3天 |
+
+四、物流异常处理
+1. 超过承诺发货时间未发货：联系客服，补偿5元优惠券。
+2. 物流超过7天未更新：联系客服查询，可申请退款或补发。
+3. 包裹丢失：确认丢件后全额退款或补发，无需买家承担损失。</pre></details>
+    <div class="vote">
+      <button data-v="correct">对</button>
+      <button data-v="partial">部分对</button>
+      <button data-v="wrong">错</button>
+      <span class="machine">机器判：correct（符合原文规定）</span>
+    </div>
+  </section>
+</div>
+<div class="bar"><span id="cnt">已标 0 / 30</span><button onclick="exportJson()">导出标注 JSON</button></div>
+<script>
+const picks = {};
+document.querySelectorAll('.card').forEach(card => {
+  card.querySelectorAll('.vote button').forEach(btn => {
+    btn.onclick = () => {
+      picks[card.dataset.id] = btn.dataset.v;
+      card.querySelectorAll('.vote button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      card.classList.add('done');
+      document.getElementById('cnt').textContent = `已标 ${Object.keys(picks).length} / 30`;
+    };
+  });
+});
+function exportJson() {
+  const out = { generated_at: new Date().toISOString(), source: "gen_layer_runs_20261106.json",
+    labels: Object.entries(picks).map(([id, v]) => ({ id: Number(id), human_verdict: v })) };
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'human_labels.json';
+  a.click();
+}
+</script></body></html>

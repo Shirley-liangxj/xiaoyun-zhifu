@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 from sqlalchemy.orm import Session
@@ -13,6 +14,7 @@ from app.services.knowledge_gap import record_knowledge_gap
 from app.services.llm import llm_service
 from app.services.rag import search_knowledge
 from app.services.settings import get_or_create_settings
+from app.services import numeric_guard
 
 BUYER_SYSTEM_PROMPT = """你是「云裳服饰」店铺的售后 AI 客服「小云」，负责回答买家关于退换货、运费、物流、尺码、质量问题的咨询。
 
@@ -24,6 +26,13 @@ BUYER_SYSTEM_PROMPT = """你是「云裳服饰」店铺的售后 AI 客服「小
 5. 资料不足时明确说明并建议转人工"""
 
 TRANSFER_NOTE = "已为您转接人工客服，坐席正在接入，请稍候。"
+
+# 事实锚点校验两次都不过时的兜底话术：不猜、不给数字、交给人。
+ANCHOR_DOWNGRADE_NOTE = "这个问题涉及具体政策里的数字，我需要跟人工核对一下再回复您，稍等为您转接。"
+
+# 重答的时间预算：首次生成已超过这个秒数，就不再重答，直接降级。
+# 理由：平台考核"3 分钟回复率"，为了多答对一句让买家等两倍时间是更差的交易。
+RETRY_TIME_BUDGET_SEC = 8.0
 
 
 def _visible_to_buyer(msg: Message) -> bool:
@@ -329,7 +338,7 @@ def chat_for_buyer(
   except Exception:
     sources = []
 
-  confidence = _calc_confidence(sources)
+  confidence = _calc_confidence(sources, message)
   need_human = confidence < threshold or not sources
   record_knowledge_gap(db, company_id, message, confidence, threshold)
 
@@ -338,6 +347,7 @@ def chat_for_buyer(
     for s in sources
   ]
 
+  guard_meta: dict | None = None
   if need_human:
     answer = company_settings.reject_message or TRANSFER_NOTE
     conv.status = "waiting_human"
@@ -353,16 +363,65 @@ def chat_for_buyer(
 
 请回答："""
     try:
+      _t0 = time.monotonic()
       answer = llm_service.chat([
         {"role": "system", "content": BUYER_SYSTEM_PROMPT},
         {"role": "user", "content": user_prompt},
       ])
+      elapsed = time.monotonic() - _t0
+
+      # ---- 事实锚点守卫（2026-11-02 新增）----
+      # 生成之后把答案里的数值/尺码/二选一结论拿回原文对账。
+      # prompt 是软约束，这里是硬校验：不过就重答一次，再不过就降级转人工。
+      first = numeric_guard.check(answer, context, message)
+      if not first.passed:
+        detail = "；".join(v.detail for v in first.violations[:2])
+        retry = None
+        if elapsed <= RETRY_TIME_BUDGET_SEC:
+          try:
+            retry = llm_service.chat([
+              {"role": "system", "content": BUYER_SYSTEM_PROMPT},
+              {"role": "user", "content": user_prompt + numeric_guard.RETRY_SUFFIX.format(detail=detail)},
+            ])
+          except (ValueError, ExternalServiceError):
+            retry = None
+
+        second = numeric_guard.check(retry or "", context, message) if retry else None
+        if second is not None and second.passed:
+          answer = retry
+          guard_meta = {"anchor_guard": "retry_passed", "elapsed_ms": int(elapsed * 1000),
+                        "first": first.as_dict()}
+        else:
+          # 两次都不过（或首次已超时预算）→ 不给数字，直接交给人。
+          # 误伤的代价只是多转一次人工，漏判的代价是商家赔钱。
+          answer = ANCHOR_DOWNGRADE_NOTE
+          need_human = True
+          conv.status = "waiting_human"
+          guard_meta = {
+            "anchor_guard": "downgraded",
+            "elapsed_ms": int(elapsed * 1000),
+            "retry_skipped_by_budget": elapsed > RETRY_TIME_BUDGET_SEC,
+            "first": first.as_dict(),
+            "second": second.as_dict() if second else None,
+          }
+      else:
+        guard_meta = {"anchor_guard": "passed", "elapsed_ms": int(elapsed * 1000),
+                      "checked": first.checked}
     except (ValueError, ExternalServiceError):
       answer = company_settings.reject_message or TRANSFER_NOTE
       need_human = True
       conv.status = "waiting_human"
+      guard_meta = {"anchor_guard": "llm_error"}
     role = "ai_suggestion"
     is_sent = True
+
+  # 转人工提示是「系统通知」，不是 AI 回答。
+  # 这里给前端一个确定判据，别让前端拿置信度自己猜阈值：
+  # 旧版前端硬编码 0.6，当后端阈值降到 0.44 后，0.44~0.6 的正常回答被误判成系统通知，
+  # 置信度和来源都不显示（2026-11-12 修）。
+  if need_human:
+    guard_meta = dict(guard_meta or {})
+    guard_meta["transfer_tip"] = True
 
   ai_msg = Message(
     conversation_id=conv.id,
@@ -372,6 +431,7 @@ def chat_for_buyer(
     sources=json.dumps(sources_data, ensure_ascii=False),
     is_sent=is_sent,
     suggestion_status="auto_sent",
+    meta=json.dumps(guard_meta, ensure_ascii=False) if guard_meta else None,
   )
   db.add(ai_msg)
   db.commit()

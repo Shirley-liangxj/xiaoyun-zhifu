@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from app.agent.tools.order_query import _load_orders
+from app.agent.tools.order_query import _load_orders, _find_order, _owner_mismatch
 
 
 def _fill_from_order(order_id: str | None, amount, days):
@@ -40,6 +40,7 @@ def calc_refund(
   amount: float | None = None,
   days_since_purchase: int | None = None,
   order_id: str | None = None,
+  customer_name: str | None = None,
 ) -> dict:
   """
   规则（演示）：
@@ -47,10 +48,36 @@ def calc_refund(
   - 8–15 天：试算 80%
   - >15 天：建议转人工，试算 0
   返回 needs_human=True，禁止自动执行。
+
+  customer_name: 当前买家昵称，用于订单归属校验。
+  归属不符时必须先拒：否则任何人报一个别人的单号 + 自己编的金额，
+  就能拿到「建议退款 ¥xxx」的试算结论。
   """
   parsed_amount, parsed_days = _parse_amount_and_days(message)
   amt = amount if amount is not None else parsed_amount
   days = days_since_purchase if days_since_purchase is not None else parsed_days
+
+  order = _find_order(order_id) if order_id else None
+  if order and _owner_mismatch(order, customer_name):
+    return {
+      "ok": False,
+      "source": "demo_rule",
+      "needs_human": False,
+      "needs_clarification": True,
+      "error_code": "owner_mismatch",
+      "result": {
+        "order_id": order_id,
+        "owner_mismatch": True,
+        "auto_execute": False,
+        "demo": True,
+      },
+      "summary": (
+        "退款试算被拒：订单归属校验未通过，该单不属于当前买家。"
+        "禁止试算、禁止透露金额，需人工核实身份。"
+      ),
+      "buyer_text": "这笔订单我这边没查到在您名下，方便提供一下下单手机号后四位吗？我帮您核实。",
+    }
+
   amt, days = _fill_from_order(order_id, amt, days)
   missing_fields = []
   if not order_id:

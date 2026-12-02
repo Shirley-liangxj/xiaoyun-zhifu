@@ -47,6 +47,10 @@ export default function Evaluation() {
   }
 
   const cm = report?.confusion_matrix
+  const ho = report?.holdout
+  const sweep = report?.threshold_sensitivity ?? []
+  const sweepAcc = sweep.length ? sweep.map((p) => p.accuracy) : []
+  const ci = report?.transfer_judgment_ci ?? []
 
   return (
     <div className="space-y-6">
@@ -54,8 +58,16 @@ export default function Evaluation() {
         <div>
           <h2 className="text-lg font-semibold text-gray-800">RAG 评测基线</h2>
           <p className="text-sm text-gray-400 mt-0.5">
-            40 题售后回归评测集（演示环境）· 检索质量 + 转人工判断 + 阈值混淆矩阵
+            {report?.total ? `${report.total} 题` : ''}售后回归评测集（演示环境）· 检索质量 + 转人工判断 + 阈值混淆矩阵
           </p>
+          <p className="text-xs text-gray-400 mt-1">
+            口径声明：检索指标为「检索文本覆盖预期关键词」的 Hit@k 代理口径（无人工相关性标注）；本评测不调用 LLM 生成，不代表回复质量。
+          </p>
+          {report?.degraded && (
+            <div className="mt-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+              ⚠️ {report.message || '本次评测未完成：以下指标为无效值，请修复后重跑'}
+            </div>
+          )}
         </div>
         <button onClick={handleRun} disabled={loading}
           className="px-5 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-60">
@@ -73,13 +85,12 @@ export default function Evaluation() {
 
       {report && (
         <>
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: '检索命中率', value: `${report.retrieval_hit_rate}%`, desc: `${report.total} 题`, color: 'text-blue-600' },
-              { title: '关键词覆盖达标率', value: `${report.keyword_coverage_rate}%`, desc: '应答题 · 仅代表检索文本覆盖，不等于生成答案正确', color: 'text-indigo-600' },
-              { title: '转人工判断准确率', value: `${report.transfer_judgment_accuracy}%`, desc: '行为与期望一致', color: 'text-primary' },
-              { title: '转人工准确率', value: `${report.transfer_accuracy_rate}%`, desc: '超出范围类转对率', color: 'text-orange-600' },
-              { title: '平均置信度', value: report.avg_confidence, desc: `阈值 ${report.confidence_threshold ?? 0.6}`, color: 'text-gray-700' },
+              { title: '检索覆盖达标率', value: `${report.retrieval_hit_rate}%`, desc: `应答题 ${report.retrieval_hit_total ?? '—'} 题 · Hit@k 代理口径（覆盖 ≥50% 预期关键词）`, color: 'text-blue-600' },
+              { title: '转人工判断准确率', value: `${report.transfer_judgment_accuracy}%`, desc: ci.length ? `95% 区间 ${ci[0]}–${ci[1]}% · n=${report.total}` : '行为与期望一致', color: 'text-primary' },
+              { title: '转人工召回率', value: `${report.transfer_accuracy_rate}%`, desc: '应转人工题里被接住的比例（该转的接住多少）', color: 'text-orange-600' },
+              { title: '平均证据分', value: report.avg_confidence, desc: `阈值 ${report.confidence_threshold ?? 0.44} · 用于阈值判定，非概率`, color: 'text-gray-700' },
             ].map((c) => (
               <div key={c.title} className="bg-white rounded-xl shadow-sm p-5">
                 <p className="text-sm text-gray-500 mb-1">{c.title}</p>
@@ -89,10 +100,46 @@ export default function Evaluation() {
             ))}
           </div>
 
+          {ho && (
+            <div className="bg-white rounded-xl shadow-sm p-5">
+              <div className="flex items-baseline justify-between">
+                <h3 className="text-sm font-semibold text-gray-700">样本外验证（可外推口径）</h3>
+                <span className="text-xs text-gray-400">阈值只在训练折上选，指标在留出折上算</span>
+              </div>
+              <p className="text-xs text-gray-400 mt-1">{ho.method}</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-3">
+                <div className="border border-gray-100 rounded-lg p-4">
+                  <p className="text-xs text-gray-500 mb-1">留出折准确率</p>
+                  <p className="text-xl font-bold text-gray-800">{ho.accuracy_mean}% ± {ho.accuracy_std}</p>
+                  <p className="text-xs text-gray-400 mt-1">{ho.folds} 折均值 ± 折间标准差</p>
+                </div>
+                <div className="border border-gray-100 rounded-lg p-4">
+                  <p className="text-xs text-gray-500 mb-1">留出折召回</p>
+                  <p className="text-xl font-bold text-gray-800">{ho.recall_mean}%</p>
+                  <p className="text-xs text-gray-400 mt-1">该转人工的接住多少</p>
+                </div>
+                <div className="border border-gray-100 rounded-lg p-4">
+                  <p className="text-xs text-gray-500 mb-1">留出折精确率</p>
+                  <p className="text-xl font-bold text-gray-800">{ho.precision_mean}%</p>
+                  <p className="text-xs text-gray-400 mt-1">转人工里有多少真该转</p>
+                </div>
+                <div className="border border-gray-100 rounded-lg p-4">
+                  <p className="text-xs text-gray-500 mb-1">留出折转人工率</p>
+                  <p className="text-xl font-bold text-gray-800">{ho.transfer_rate_mean}%</p>
+                  <p className="text-xs text-gray-400 mt-1">行业健康带 15–30%</p>
+                </div>
+              </div>
+              <p className="text-xs text-gray-400 mt-3">
+                上方四张卡为样本内指标（阈值在同一批 {report.total} 题上标定，天然偏乐观）。对外引用请用本块的留出折均值。
+                {sweepAcc.length > 0 && ` 阈值稳定性：${sweep[0].threshold}–${sweep[sweep.length - 1].threshold} 区间内准确率 ${Math.min(...sweepAcc)}%–${Math.max(...sweepAcc)}%（当前 ${report.confidence_threshold ?? 0.44}）。`}
+              </p>
+            </div>
+          )}
+
           {cm && (
             <div className="bg-white rounded-xl shadow-sm p-5">
               <h3 className="text-sm font-semibold text-gray-700 mb-3">
-                阈值混淆矩阵（confidence ≥ {report.confidence_threshold ?? 0.6} 为「直接回答」）
+                阈值混淆矩阵（confidence ≥ {report.confidence_threshold ?? 0.44} 为「直接回答」）
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="border border-red-100 bg-red-50 rounded-lg p-4">
@@ -111,11 +158,21 @@ export default function Evaluation() {
                   <p className="text-xs text-green-400 mt-1">/ {report.total} 题</p>
                 </div>
                 <div className="border border-gray-100 bg-gray-50 rounded-lg p-4">
-                  <p className="text-xs text-gray-600 mb-1">高置信率</p>
-                  <p className="text-2xl font-bold text-gray-700">{report.high_confidence_rate}%</p>
-                  <p className="text-xs text-gray-400 mt-1">≥ 阈值</p>
+                  <p className="text-xs text-gray-600 mb-1">实际转人工率</p>
+                  <p className="text-2xl font-bold text-gray-700">{report.actual_transfer_rate ?? '—'}%</p>
+                  <p className="text-xs text-gray-400 mt-1">
+                    {cm.false_transfer_count + (report.transfer_expected ?? 0) - cm.missed_transfer_count} / {report.total} 题 · 行业健康带 {report.actual_transfer_rate > 30 ? '（高于 30%，因题库应转占比刻意设高）' : '15–30%'}
+                  </p>
                 </div>
               </div>
+            </div>
+          )}
+
+          {report.transfer_judgment_accuracy >= 99 && !report.degraded && (
+            <div className="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3">
+              <span className="font-medium">满分提示：样本内准确率已达 100%，这不是好消息。</span>
+              说明这套评测集已经参与过阈值与规则调优，失去了诊断能力（行业称"考卷被污染"）。
+              对外引用请用上方「样本外验证」的数字；要评估真实水平，需要一份从未参与调参的独立盲测集。
             </div>
           )}
 

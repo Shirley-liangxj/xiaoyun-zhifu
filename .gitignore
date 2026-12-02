@@ -11,6 +11,15 @@ env/
 .env.local
 backend/.env
 frontend/.env
+.env.bak_*
+backend/.env.bak_*
+
+# WorkBuddy 工作区数据（不入库）
+.workbuddy/
+
+# 归档目录（含面试弹药/简历/服务器凭据，历史上曾漏入库）
+docs/_archive_*/
+docs/归档/
 
 # 数据库与向量索引数据
 *.db
@@ -117,3 +126,10 @@ docs/产品布楠-*.md
 scripts/deploy_*.py
 *.pem
 _xy_frontend.tar
+
+# 含服务器凭据的一键部署脚本（2026-11-12）
+push_fix.bat
+sync_kb.bat
+录屏前清数据.bat
+scripts/switch_zhipu_key.py
+scripts/test_new_zhipu_key.py

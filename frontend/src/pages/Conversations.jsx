@@ -10,11 +10,18 @@ import { listQuickReplies, useQuickReply } from '../api/quickReplies'
 import { createTicket } from '../api/tickets'
 import { parseServerTime, fmtClock } from '../utils/time'
 import { createDoc, listGaps, resolveGap } from '../api/knowledge'
+import { getSettings } from '../api/settings'
 
-function confidenceLevel(score) {
-  if (score >= 0.7) return { label: '高', color: 'bg-green-100 text-green-700' }
-  if (score >= 0.4) return { label: '中', color: 'bg-yellow-100 text-yellow-700' }
-  return { label: '低', color: 'bg-red-100 text-red-600' }
+// 置信度分级必须跟后端阈值对齐，不能各写一套。
+// 历史 bug：这里硬编码 0.6，后端阈值降到 0.44 后，0.44~0.6 的正常回答被当成「系统通知」，
+// 置信度和参考来源都不渲染。0.6 只做兜底（settings 没拿到时）。
+const DEFAULT_THRESHOLD = 0.44
+
+function confidenceLevel(score, threshold = DEFAULT_THRESHOLD) {
+  if (score == null) return { label: '未知', color: 'bg-gray-100 text-gray-500' }
+  if (score >= threshold) return { label: '直答', color: 'bg-green-100 text-green-700' }
+  if (score >= threshold - 0.08) return { label: '临界', color: 'bg-yellow-100 text-yellow-700' }
+  return { label: '转人工', color: 'bg-red-100 text-red-600' }
 }
 
 function parseMeta(metaStr) {
@@ -52,12 +59,17 @@ function parseSources(sourcesStr) {
   try { return JSON.parse(sourcesStr) } catch { return [] }
 }
 
+// 判断「这条是不是转人工提示」。判据来自后端写的 meta.transfer_tip，不再用置信度猜阈值。
+// 老数据没有该标记：只有 confidence 为空的才当系统通知（0.44~0.6 的正常回答必须走正常渲染）。
 function isSystemNotice(msg) {
-  return msg.role === 'ai_suggestion' && msg.is_sent && (msg.confidence == null || msg.confidence < 0.6)
+  if (msg.role !== 'ai_suggestion' || !msg.is_sent) return false
+  const meta = parseMeta(msg.meta)
+  if (meta.transfer_tip != null) return !!meta.transfer_tip
+  return msg.confidence == null
 }
 
-function SuggestionCard({ msg, onAccept, onEdit, onReject, processing }) {
-  const conf = confidenceLevel(msg.confidence || 0)
+function SuggestionCard({ msg, onAccept, onEdit, onReject, processing, threshold }) {
+  const conf = confidenceLevel(msg.confidence, threshold)
   const sources = parseSources(msg.sources)
 
   return (
@@ -66,7 +78,7 @@ function SuggestionCard({ msg, onAccept, onEdit, onReject, processing }) {
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-yellow-700">AI 回复建议</span>
           <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${conf.color}`}>
-            置信度 {conf.label} {(msg.confidence * 100).toFixed(0)}%
+            置信度 {conf.label}{msg.confidence != null ? ` ${(msg.confidence * 100).toFixed(0)}%` : ''}
           </span>
         </div>
       </div>
@@ -206,6 +218,7 @@ export default function Conversations() {
   const [profile, setProfile] = useState(null)
   const [internalNote, setInternalNote] = useState(false)
   const [keyword, setKeyword] = useState('')
+  const [threshold, setThreshold] = useState(DEFAULT_THRESHOLD)
   const messagesEndRef = useRef(null)
   const messagesBoxRef = useRef(null)
   const atBottomRef = useRef(true)
@@ -346,6 +359,16 @@ export default function Conversations() {
   }
 
   useEffect(() => { loadList() }, [statusFilter])
+
+  // 置信度分级用后端真实阈值，避免前端写死一套（历史 bug 就是 0.6 写死导致的）
+  useEffect(() => {
+    getSettings()
+      .then((res) => {
+        const t = res.data?.confidence_threshold
+        if (typeof t === 'number' && t > 0) setThreshold(t)
+      })
+      .catch(() => { /* 拿不到就用兜底阈值 */ })
+  }, [])
 
   useEffect(() => {
     if (openedFromUrl.current || loading) return
@@ -700,7 +723,14 @@ export default function Conversations() {
                   ) : (
                     <div key={msg.id} className={`flex ${msg.role === 'agent' ? 'justify-end' : 'justify-start'}`}>
                       <div className={`max-w-[70%] rounded-xl px-4 py-2.5 ${roleColor[msg.role] || 'bg-gray-50'}`}>
-                        <p className="text-xs font-medium mb-0.5 opacity-60">{roleLabel[msg.role] || msg.role}</p>
+                        <div className="flex items-center gap-2 mb-0.5">
+                          <p className="text-xs font-medium opacity-60">{roleLabel[msg.role] || msg.role}</p>
+                          {msg.role === 'ai_suggestion' && msg.confidence != null && (
+                            <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-medium ${confidenceLevel(msg.confidence, threshold).color}`}>
+                              置信度 {(msg.confidence * 100).toFixed(0)}%
+                            </span>
+                          )}
+                        </div>
                         <p className="text-sm">{msg.content}</p>
                         {parseMeta(msg.meta).internal_note && (
                           <div className="mt-2 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1.5">
@@ -730,7 +760,7 @@ export default function Conversations() {
                           <div className="mt-2 pt-2 border-t border-black/5">
                             {parseSources(msg.sources).map((s, i) => (
                               <span key={i} className="inline-block text-xs bg-white/70 text-gray-600 px-1.5 py-0.5 rounded mr-1 mb-1">
-                                {s.title}
+                                {s.title}{s.score != null ? ` · ${(s.score * 100).toFixed(0)}%` : ''}
                               </span>
                             ))}
                           </div>
@@ -744,6 +774,7 @@ export default function Conversations() {
                   <SuggestionCard
                     key={msg.id}
                     msg={msg}
+                    threshold={threshold}
                     onAccept={handleAccept}
                     onEdit={handleEdit}
                     onReject={handleReject}

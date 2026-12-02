@@ -1,10 +1,20 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { getPublicConfig, getPublicConversation, getPublicOrders, publicChat, resolvePublicConversation, transferToHuman, confirmPublicAction } from '../api/public'
+import { getPublicConfig, getPublicConversation, getPublicOrders, resolvePublicConversation, transferToHuman, confirmPublicAction, streamPublicChat } from '../api/public'
 import { parseServerTime } from '../utils/time'
 
 const STORAGE_KEY = 'xiaoyun_buyer_session'
 const BOTTOM_THRESHOLD = 80
+
+// 等待文案随时间推进，与后端 FIRST_RESPONSE_BUDGET_MS=15000 的关键节点对齐：
+// 1.2s 内属正常检索，4s 说明走了重答/兜底，8s 接近预算上限。
+// 每个阶段都说清"系统在做什么"，避免单一"正在思考"让人误判为卡死。
+const WAIT_STAGES = [
+  '已收到，正在查政策库',
+  '正在检索相关知识',
+  '已找到资料，正在核对细节',
+  '快好了，正在做最后校验',
+]
 
 function roleMeta(role) {
   if (role === 'user') return { align: 'end', bubble: 'bg-primary text-white rounded-br-md', label: '' }
@@ -201,6 +211,9 @@ export default function Chat() {
   const [messages, setMessages] = useState([])
   const [input, setInput] = useState('')
   const [loading, setLoading] = useState(false)
+  // 分阶段等待提示：首响 ACK（0ms 即显示）之后，用有时间锚的文案替代单一"正在思考"，
+  // 让 8~15 秒的等待有进度感。纯前端计时，不依赖后端推送，也不改变真实耗时。
+  const [waitStage, setWaitStage] = useState(0)
   const [conversationId, setConversationId] = useState(null)
   const [humanMode, setHumanMode] = useState(false)
   const [welcome, setWelcome] = useState('您好！我是智能客服小云，有什么可以帮您的？')
@@ -224,6 +237,17 @@ export default function Chat() {
   const loadingRef = useRef(false)
 
   useEffect(() => { loadingRef.current = loading }, [loading])
+
+  // 等待阶段推进：0→1→2→3 只在真实请求未返回时走，超时阈值对应后端 15s 预算
+  useEffect(() => {
+    if (!loading) { setWaitStage(0); return undefined }
+    const timers = [
+      setTimeout(() => setWaitStage(1), 1200),
+      setTimeout(() => setWaitStage(2), 4000),
+      setTimeout(() => setWaitStage(3), 8000),
+    ]
+    return () => timers.forEach(clearTimeout)
+  }, [loading])
 
   const fetchOrders = (name) => {
     getPublicOrders(name, activeCompanyId)
@@ -283,14 +307,16 @@ export default function Chat() {
 
   // 智能滚动：只在「本来就在底部」或「自己刚发消息」时跟到底，绝不打断上翻
   useEffect(() => {
-    if (messages.length === lastCountRef.current) return
+    const last = messages[messages.length - 1]
+    // 流式输出时消息条数不变、只有内容在长，旧的「条数没变就跳过」会把气泡撑到视口外
+    const streamingNow = !!last?.streaming
+    if (!streamingNow && messages.length === lastCountRef.current) return
     const grew = messages.length > lastCountRef.current
     lastCountRef.current = messages.length
-    if (!grew) return
-    const last = messages[messages.length - 1]
+    if (!grew && !streamingNow) return
     if (atBottomRef.current || last?.role === 'user' || loadingRef.current) {
       requestAnimationFrame(() => scrollToBottom(true))
-    } else {
+    } else if (!streamingNow) {
       setShowJump(true)
     }
   }, [messages])
@@ -413,6 +439,17 @@ export default function Chat() {
     }
   }
 
+  // 流式发送（2026-11-06）
+  //
+  // 与非流式的区别只有一个：答案边生成边显示，而不是等整段生成完。
+  // 实测同一句话：等整段 ≈ 7s 才看到第一个字，流式 ≈ 2~4s 就开始出字。
+  //
+  // 两个实现要点：
+  // 1. 增量是逐 token 来的（中文常常一个字一个包），不能每个包都 setState，
+  //    否则一秒钟几十次重渲染，气泡会卡。所以用 requestAnimationFrame 合批。
+  // 2. done.answer 是权威文本。事实锚点守卫若判不过会把它换成降级话术，
+  //    这时屏幕上已经显示的字是「作废内容」，必须整段替换掉——
+  //    这就是所谓的「先流后撤」，保证最终呈现 100% 过校验。
   const sendMessage = async (text) => {
     const userMsg = (text || '').trim()
     if (!userMsg || loading || convStatus === 'closed') return
@@ -425,11 +462,63 @@ export default function Chat() {
       created_at: new Date().toISOString(),
     }])
     setLoading(true)
+
+    const placeholderId = 'streaming-reply'
+    let acc = ''
+    let flushScheduled = false
+    const flush = () => {
+      flushScheduled = false
+      const snapshot = acc
+      setMessages((prev) => prev.map((m) => (m.id === placeholderId ? { ...m, content: snapshot } : m)))
+    }
+    const scheduleFlush = () => {
+      if (flushScheduled) return
+      flushScheduled = true
+      requestAnimationFrame(flush)
+    }
+
     try {
-      const res = await publicChat(userMsg, conversationId, nickname, activeCompanyId)
-      appendAssistant(res.data)
+      const done = await streamPublicChat({
+        message: userMsg,
+        conversationId,
+        customerName: nickname,
+        companyId: activeCompanyId,
+        onDelta: (piece) => {
+          if (!acc) {
+            // 首个增量到了才插气泡，避免先闪一个空气泡
+            setMessages((prev) => [...prev, {
+              id: placeholderId,
+              role: 'assistant',
+              content: '',
+              streaming: true,
+              created_at: new Date().toISOString(),
+            }])
+          }
+          acc += piece
+          scheduleFlush()
+        },
+      })
+
+      const answer = (done.answer || '').trim()
+      setMessages((prev) => {
+        const rest = prev.filter((m) => m.id !== placeholderId)
+        if (!answer && !done.card) return rest
+        return [...rest, {
+          id: done.message_id,
+          role: 'assistant',
+          content: answer,
+          need_human: done.need_human,
+          card: done.card || null,
+          action: done.action || null,
+          replaced: !!done.replaced,
+          created_at: new Date().toISOString(),
+        }]
+      })
+      setConversationId(done.conversation_id)
+      saveSession(activeCompanyId, { nickname, conversationId: done.conversation_id })
+      setHumanMode(!!done.human_mode || (!!done.need_human && !done.action))
     } catch {
-      setMessages((prev) => [...prev, {
+      setMessages((prev) => [...prev.filter((m) => m.id !== placeholderId), {
         role: 'assistant',
         content: '抱歉，服务暂时不可用，请稍后再试。',
         error: true,
@@ -585,7 +674,12 @@ export default function Chat() {
                       {meta.label && !msg.isWelcome && (
                         <p className="text-xs opacity-50 mb-1">{meta.label}</p>
                       )}
-                      <p className="whitespace-pre-wrap">{msg.content}</p>
+                      <p className="whitespace-pre-wrap">
+                        {msg.content}
+                        {msg.streaming && (
+                          <span className="inline-block w-[2px] h-[0.95em] align-[-2px] ml-0.5 bg-primary/60 animate-pulse" />
+                        )}
+                      </p>
 
                       <OrderCard card={msg.card} />
                       <RefundStatusCard card={msg.card} />
@@ -619,10 +713,15 @@ export default function Chat() {
                 </div>
               )
             })}
-            {loading && (
+            {loading && !messages.some((m) => m.streaming) && (
               <div className="flex justify-start">
-                <div className="bg-white rounded-2xl px-4 py-3 shadow-sm text-sm text-gray-400">
-                  {humanMode ? '消息已送达坐席...' : '小云正在思考...'}
+                <div className="bg-white rounded-2xl px-4 py-3 shadow-sm text-sm text-gray-500 flex items-center gap-2">
+                  <span>{humanMode ? '消息已送达坐席...' : WAIT_STAGES[waitStage]}</span>
+                  <span className="flex items-end gap-0.5 h-3">
+                    <i className="w-1 h-1 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <i className="w-1 h-1 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <i className="w-1 h-1 rounded-full bg-primary/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                  </span>
                 </div>
               </div>
             )}

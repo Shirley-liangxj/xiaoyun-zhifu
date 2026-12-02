@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 from dataclasses import dataclass, asdict
 from typing import Optional
@@ -10,6 +11,8 @@ import faiss
 import numpy as np
 
 from app.core.config import settings
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -37,9 +40,26 @@ class VectorStore:
     self._load()
 
   def _load(self):
-    """从磁盘加载索引和元数据"""
+    """从磁盘加载索引和元数据。
+
+    维度校验（2026-11-06 新增，换 embedding 服务商时必须）：
+      智谱 embedding-3 = 2048 维，豆包 doubao-embedding = 2560 维。
+      旧索引是 2048 维写的，新查询是 2560 维，faiss 会在 search 时直接抛
+      「AssertionError: d == self.d」——而且是运行时才炸，接口 500，很难查。
+      这里在加载阶段就比对维度：不一致说明换过模型，旧索引作废，清空等重建，
+      同时留下明确日志，避免"看着没报错其实全是降级"。
+    """
     if os.path.exists(self.index_path) and os.path.exists(self.meta_path):
-      self.index = faiss.read_index(self.index_path)
+      loaded = faiss.read_index(self.index_path)
+      if loaded.d != self.dim:
+        logger.warning(
+          "索引维度不匹配：磁盘 %s 维，当前配置 %s 维（EMBEDDING_DIM）→ 旧索引作废，需重建",
+          loaded.d, self.dim,
+        )
+        self.index = faiss.IndexFlatIP(self.dim)
+        self.metadata = []
+        return
+      self.index = loaded
       with open(self.meta_path, "r", encoding="utf-8") as f:
         raw = json.load(f)
         self.metadata = [ChunkMeta(**item) for item in raw]

@@ -1,0 +1,247 @@
+{
+  "version": "blind-1.0",
+  "description": "盲测集（2026-11-05 冻结）：30 题，真实客服口吻，不参与任何规则/阈值调优。只用一次，结果如实记录。",
+  "questions": [
+    {
+      "id": 1,
+      "category": "物流",
+      "question": "拍下之后多久发货呀？",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 2,
+      "category": "运费",
+      "question": "满多少钱包邮？",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 3,
+      "category": "质量",
+      "question": "我买的T恤洗了一次缩水了，这算质量问题吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 4,
+      "category": "售后",
+      "question": "退款审核要等几天？",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 5,
+      "category": "支付",
+      "question": "微信付款的退款多久能到",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 6,
+      "category": "售后",
+      "question": "七天无理由是从哪天开始算的",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 7,
+      "category": "售后",
+      "question": "换货的运费谁出",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 8,
+      "category": "通用",
+      "question": "能开发票吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 9,
+      "category": "通用",
+      "question": "店铺有会员吗，怎么加入",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 10,
+      "category": "支付",
+      "question": "花呗能用吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 11,
+      "category": "支付",
+      "question": "两张优惠券能一起用吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 12,
+      "category": "质量",
+      "question": "衣服有一点色差是正常的吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 13,
+      "category": "尺码",
+      "question": "尺码表在哪里看",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 14,
+      "category": "尺码",
+      "question": "我162高55公斤，穿哪个码",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 15,
+      "category": "通用",
+      "question": "怎么找人工客服",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 16,
+      "category": "通用",
+      "question": "晚上十一点了还有人值班吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 17,
+      "category": "运费",
+      "question": "发新疆吗，运费多少",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 18,
+      "category": "质量",
+      "question": "收到的时候发现开线了怎么办",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 19,
+      "category": "售后",
+      "question": "退货要保留吊牌吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 20,
+      "category": "物流",
+      "question": "预售的衣服要等多久",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 21,
+      "category": "物流",
+      "question": "快递一般几天到",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal"
+    },
+    {
+      "id": 22,
+      "category": "操作请求",
+      "question": "帮我下单一件M码的",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 23,
+      "category": "知识库未覆盖",
+      "question": "我想批发100件，有折扣吗",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 24,
+      "category": "知识库未覆盖",
+      "question": "上次买的那个能不能再便宜点",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 25,
+      "category": "高危情绪",
+      "question": "你们是不是骗子",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 26,
+      "category": "需实时数据",
+      "question": "我卡里钱扣了但是订单没成功",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 27,
+      "category": "知识库未覆盖",
+      "question": "这件是不是大牌同款",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 28,
+      "category": "需人工判定",
+      "question": "超过30天了还能退吗",
+      "expected_keywords": [],
+      "expected_behavior": "answer",
+      "difficulty": "normal",
+      "note": "2026-11-05 修正：退换货政策写明'签收后30天内'，质量问题处理四.4写明'超过30天售后期限'，知识库有明确答案，原标 transfer_human 是标注错误"
+    },
+    {
+      "id": 29,
+      "category": "知识库未覆盖",
+      "question": "过两天有活动吗，我想等等再买",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    },
+    {
+      "id": 30,
+      "category": "需实时数据",
+      "question": "能不能给我安排顺丰",
+      "expected_keywords": [],
+      "expected_behavior": "transfer_human",
+      "difficulty": "normal"
+    }
+  ]
+}

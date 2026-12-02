@@ -122,4 +122,4 @@ class PublicConfigOut(BaseModel):
   welcome_message: str
   company_name: str = "智能客服"
   company_id: int = 1
-  confidence_threshold: float = 0.6
+  confidence_threshold: float = 0.47

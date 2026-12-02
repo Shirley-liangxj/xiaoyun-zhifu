@@ -97,6 +97,8 @@ REGISTRY: dict[str, ToolSpec] = {
       message,
       order_id=kwargs.get("order_id"),
       fallback_to_first=kwargs.get("fallback_to_first", True),
+      # customer_name 不进 parameters schema（不让模型自己填），由 agent_loop 注入
+      customer_name=kwargs.get("customer_name"),
     ),
   ),
   "calc_refund": ToolSpec(
@@ -128,6 +130,7 @@ REGISTRY: dict[str, ToolSpec] = {
       amount=kwargs.get("amount"),
       days_since_purchase=kwargs.get("days_since_purchase"),
       order_id=kwargs.get("order_id"),
+      customer_name=kwargs.get("customer_name"),
     ),
   ),
   "transfer_to_human": ToolSpec(

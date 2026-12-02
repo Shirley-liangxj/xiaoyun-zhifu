@@ -1,13 +1,16 @@
 """买家端公开对话路由 - 无需登录（带 IP 频控）"""
+import asyncio
+import json
 import time
 from collections import defaultdict, deque
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from app.agent import confirm_pending_action, run_agent_turn
 from app.core.config import settings
-from app.database import get_db
+from app.database import SessionLocal, get_db
 from app.models import Company
 from app.schemas.public import (
   PublicChatRequest,
@@ -96,6 +99,104 @@ def public_chat(
     raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=str(e))
   except Exception as e:
     raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"对话失败: {e}")
+
+
+def _sse(event: str, data: dict) -> str:
+  """SSE 帧。事件类型：
+    meta  —— 会话 id（首个事件，前端据此记住 conversation_id）
+    delta —— 增量文本
+    done  —— 权威结果（answer 为最终文本；若与已流式渲染的不一致，前端整段替换）
+    error —— 失败
+  """
+  return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@router.post("/chat/stream", summary="买家端 AI 对话（SSE 流式，首字更快）")
+async def public_chat_stream(
+  body: PublicChatRequest,
+  company_id: int | None = Query(None, description="租户公司 ID"),
+  db: Session = Depends(get_db),
+  _: None = Depends(rate_limit),
+):
+  """流式版买家对话。
+
+  与非流式 /chat 跑的是**同一个** run_agent_turn，只是多传了一个 on_delta 回调，
+  所以「答案内容、是否转人工、HITL 卡片」与非流式完全一致，不存在两套逻辑。
+
+  为什么需要它：非流式要等模型把整段答案生成完才返回，实测端到端 7s 级；
+  流式在首个 token（~1.5s）就能开始显示，用户感知等待时间大幅下降。
+
+  anchor_guard 与流式的关系：守卫在生成后才校验，若判不过会把答案降级成
+  「需人工核对」，此时 done.answer 与已流式的文本不同，前端按 done.answer 整段替换即可
+  ——最终呈现给买家的内容仍然 100% 过了校验，只是显示过程中可能有一次「撤回重写」。
+  """
+  # 路由参数先落到普通变量：生成器在依赖清理之后才执行，不能再去碰 db / body
+  cid = resolve_company_id(db, body.company_id if body.company_id is not None else company_id)
+  message = body.message
+  conversation_id = body.conversation_id
+  customer_name = body.customer_name
+
+  async def event_gen():
+    queue: asyncio.Queue = asyncio.Queue()
+    loop = asyncio.get_running_loop()
+    first_delta_at: dict[str, float] = {}
+
+    def on_delta(piece: str) -> None:
+      # run_agent_turn 跑在线程池里，不能直接 await，用 call_soon_threadsafe 回投
+      if "t" not in first_delta_at:
+        first_delta_at["t"] = time.perf_counter() - t_start
+      loop.call_soon_threadsafe(queue.put_nowait, piece)
+
+    def work() -> dict:
+      # 线程内必须自己开 session：SQLAlchemy Session 不是线程安全的，
+      # 直接复用请求级 session 会踩 check_same_thread 与事务交叉的坑。
+      s = SessionLocal()
+      try:
+        return run_agent_turn(
+          s, cid, message, conversation_id, customer_name, on_delta=on_delta
+        )
+      finally:
+        s.close()
+
+    t_start = time.perf_counter()
+    fut = loop.run_in_executor(None, work)
+    yield _sse("meta", {"conversation_id": conversation_id})
+
+    sent: list[str] = []
+    while True:
+      if fut.done() and queue.empty():
+        break
+      try:
+        piece = await asyncio.wait_for(queue.get(), timeout=0.05)
+      except asyncio.TimeoutError:
+        continue
+      if isinstance(piece, str) and piece:
+        sent.append(piece)
+        yield _sse("delta", {"text": piece})
+
+    try:
+      result = fut.result()
+    except Exception as e:  # noqa: BLE001  任何异常都要以事件形式告诉前端，不能静默断流
+      yield _sse("error", {"message": f"对话失败: {e}"})
+      return
+
+    payload = buyer_response(result)
+    streamed = "".join(sent)
+    final = (payload.get("answer") or "").strip()
+    # 只有「已经流式发过、但最终答案被守卫改掉」才算一次撤回
+    payload["replaced"] = bool(streamed) and streamed.strip() != final
+    payload["first_delta_ms"] = int(first_delta_at.get("t", 0) * 1000) or None
+    yield _sse("done", payload)
+
+  return StreamingResponse(
+    event_gen(),
+    media_type="text/event-stream",
+    headers={
+      "Cache-Control": "no-cache",
+      "X-Accel-Buffering": "no",  # 关掉 nginx 缓冲，否则流式会被攒成一坨
+      "Connection": "keep-alive",
+    },
+  )
 
 
 @router.post("/confirm", response_model=PublicChatResponse, summary="确认高风险动作（HITL）")

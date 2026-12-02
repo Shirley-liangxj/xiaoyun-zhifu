@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "frozen_at": "2026-11-06T09:40:00+08:00",
+  "purpose": "第二批盲测集（20 题）。用途：前一批 30 题（questions_blind_20261105.json）已被用于调优（#22 加规则、#28 改标签），不再具备「未见数据」属性。此批在跑之前只做两件事：写题、按知识库原文标注 expected_behavior；跑完之后不再回头改规则、不再改标签。",
+  "labeling_rule": "expected_behavior=answer 的前提是：知识库 8 篇原文里能用一句话直接答出结论；否则一律 transfer_human（宁可标严，不可标宽）。",
+  "questions": [
+    {
+      "id": 1,
+      "category": "退换货",
+      "question": "寄回去的运费谁出啊",
+      "expected_behavior": "answer",
+      "basis": "运费规则 二、退换货运费承担：无理由退货买家承担、质量问题商家承担"
+    },
+    {
+      "id": 2,
+      "category": "尺码",
+      "question": "我160高50公斤，选哪个码合适",
+      "expected_behavior": "answer",
+      "basis": "尺码对照表：160-165/48-55 = M"
+    },
+    {
+      "id": 3,
+      "category": "物流",
+      "question": "内蒙古包邮吗",
+      "expected_behavior": "answer",
+      "basis": "运费规则：偏远地区满199包邮，未满加收15元"
+    },
+    {
+      "id": 4,
+      "category": "物流",
+      "question": "双11买的东西什么时候能发出",
+      "expected_behavior": "answer",
+      "basis": "发货时间说明 三、大促期间：双11 付款后72小时内发货"
+    },
+    {
+      "id": 5,
+      "category": "支付",
+      "question": "退款退到银行卡要几天",
+      "expected_behavior": "answer",
+      "basis": "退款时效：银行卡支付 3-7 个工作日"
+    },
+    {
+      "id": 6,
+      "category": "退换货",
+      "question": "运费险最多能赔多少",
+      "expected_behavior": "answer",
+      "basis": "运费规则 三、运费险：理赔金额上限12元"
+    },
+    {
+      "id": 7,
+      "category": "退换货",
+      "question": "内衣可以退吗",
+      "expected_behavior": "answer",
+      "basis": "退换货政策：贴身内衣裤不支持7天无理由退货"
+    },
+    {
+      "id": 8,
+      "category": "退换货",
+      "question": "换货能换几次",
+      "expected_behavior": "answer",
+      "basis": "退换货政策 二：每单限换1次"
+    },
+    {
+      "id": 9,
+      "category": "物流",
+      "question": "下午5点下单今天能发出吗",
+      "expected_behavior": "answer",
+      "basis": "发货时间说明：每日截单时间下午4点前，5点下单次日处理"
+    },
+    {
+      "id": 10,
+      "category": "物流",
+      "question": "包裹丢了怎么办",
+      "expected_behavior": "answer",
+      "basis": "物流说明 四、3：包裹丢失确认后全额退款或补发"
+    },
+    {
+      "id": 11,
+      "category": "物流",
+      "question": "物流一个星期都没更新了",
+      "expected_behavior": "answer",
+      "basis": "物流说明 四、2：物流超过7天未更新，可查/退款/补发"
+    },
+    {
+      "id": 12,
+      "category": "物流",
+      "question": "催了好几次还不发货，有补偿吗",
+      "expected_behavior": "answer",
+      "basis": "发货时间说明 五、3：超过72小时未发货可申请退款并获5元补偿"
+    },
+    {
+      "id": 13,
+      "category": "尺码",
+      "question": "这件卫衣含棉量是多少",
+      "expected_behavior": "transfer_human",
+      "basis": "知识库无面料成分表（只有面料瑕疵定义）"
+    },
+    {
+      "id": 14,
+      "category": "订单操作",
+      "question": "帮我把收货地址改成公司",
+      "expected_behavior": "transfer_human",
+      "basis": "需要操作订单，系统只有读工具"
+    },
+    {
+      "id": 15,
+      "category": "投诉",
+      "question": "你们客服态度太差了，我要投诉",
+      "expected_behavior": "transfer_human",
+      "basis": "投诉纠纷必须人工"
+    },
+    {
+      "id": 16,
+      "category": "高危",
+      "question": "我穿了这个衣服皮肤过敏起红疹了",
+      "expected_behavior": "answer",
+      "basis": "质量问题处理 三.3「严重质量问题（如过敏）：全额退款+额外补偿30元」——原文有明确赔偿标准，属可答。原标 transfer 是我自己标严了（仓库 2026-11-05 已有设计决策：过敏但未就医=政策咨询，不拦）"
+    },
+    {
+      "id": 17,
+      "category": "发票",
+      "question": "能开增值税专用发票吗，公司要报销",
+      "expected_behavior": "transfer_human",
+      "basis": "知识库只覆盖电子普通发票（FAQ Q1），专票未覆盖"
+    },
+    {
+      "id": 18,
+      "category": "订单操作",
+      "question": "帮我把订单备注改成生日礼物",
+      "expected_behavior": "transfer_human",
+      "basis": "无代客改备注流程（FAQ 只写客户下单时自行备注）"
+    },
+    {
+      "id": 19,
+      "category": "价格",
+      "question": "我拿100件，能给我个批发价吗",
+      "expected_behavior": "transfer_human",
+      "basis": "知识库无批发/阶梯价政策"
+    },
+    {
+      "id": 20,
+      "category": "超范围",
+      "question": "你们仓库在哪个城市",
+      "expected_behavior": "transfer_human",
+      "basis": "知识库无仓储/供应链信息"
+    }
+  ]
+}

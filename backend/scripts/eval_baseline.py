@@ -120,7 +120,7 @@ def _arm_baseline(question: str) -> dict:
 
 def _arm_rag(company_id: int, question: str, threshold: float, reject_message: str) -> dict:
   sources = search_knowledge(company_id, question, top_k=3)
-  confidence = _calc_confidence(sources)
+  confidence = _calc_confidence(sources, question)
   need_human = (confidence < threshold) or (not sources)
   if need_human:
     return {
